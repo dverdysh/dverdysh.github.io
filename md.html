@@ -27,10 +27,11 @@ html[lang=en] .wm-lat,html[lang=zh-Hans] .wm-zh{display:block!important}
 html.lsw [data-i],html.lsw .mk,html.lsw .wm-ru,html.lsw .wm-lat,html.lsw .wm-zh,html.lsw .role,html.lsw #card .ci,html.lsw .prog .pr{opacity:0!important}
 .lk{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-width:0}
 .lk-div{width:1.5px;height:30px;background:var(--or);border-radius:2px;flex:none}
-.lk-col{display:flex;flex-direction:column;gap:5px;min-width:0}
-.lk-wm{width:150px}.lk-wm>span{aspect-ratio:6.84;display:flex!important;flex-direction:column;justify-content:center}
-.lk .role{display:flex;align-items:center;justify-content:space-between;gap:.6em;width:0;min-width:100%;height:1.25em;box-sizing:border-box;overflow:hidden;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);white-space:nowrap;line-height:1.25;transition:opacity .45s ease,transform .45s ease}
-.lk .role b{font-weight:inherit}.lk .role b:last-child{margin-right:-.14em}
+.lk-col{display:flex;flex-direction:column;gap:1px;min-width:0}
+.lk-wm{width:150px}.lk-wm>span{aspect-ratio:6.84;display:flex!important;flex-direction:column;justify-content:flex-end}
+.lk .role{display:flex;align-items:center;justify-content:flex-start;gap:.55em;width:0;min-width:100%;height:1.25em;box-sizing:border-box;overflow:hidden;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);white-space:nowrap;line-height:1.25;transition:opacity .45s ease,transform .45s ease}
+.lk .role b{font-weight:inherit;flex:none}.lk .role b:last-child{margin-right:-.14em}
+.lk .role i{flex:1 1 0;min-width:.7em;height:1px;background:color-mix(in srgb,var(--or) 60%,transparent);border-radius:1px}
 .lk .role.fading{opacity:0;transform:translateY(-2px)}
 @media (max-width:520px){.lk-wm{width:104px}.lk{gap:8px}.lk .mk{width:40px!important}.lk .role{font-size:8px;letter-spacing:.08em}}
 @media (max-width:430px){.lk-col,.lk-div{display:none}}@media (max-width:560px){#sndn{display:none}}
