@@ -7,5 +7,6 @@ The site is being rebuilt. Projects will be listed here soon.
 ## Contacts
 - GitHub: https://github.com/dverdysh
 - itch.io: https://d-verdysh.itch.io/
-- Telegram community: https://t.me/dvizh_dverdysh
+- Telegram (direct messages): https://t.me/dvizh_verdysh?direct
+- Telegram channel: https://t.me/dvizh_verdysh
 - Contact form: on the main page (reply by email)
