@@ -4,6 +4,9 @@
 
 The site is being rebuilt. Projects will be listed here soon.
 
+## Games
+- Sweet Show (Сладкое шоу), free HTML5 clicker: https://dverdysh.github.io/sladkoe-shou.html
+
 ## Contacts
 - GitHub: https://github.com/dverdysh
 - itch.io: https://d-verdysh.itch.io/
