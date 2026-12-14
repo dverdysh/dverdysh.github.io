@@ -2,13 +2,14 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://dverdysh.goatcounter.com; connect-src 'self' https://dverdysh.goatcounter.com https://dv-form.dverdysh.workers.dev; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D. VERDYSH</title>
 <style>
 :root{--bg:#f2f0ec;--ink:#17181d;--soft:#43454d;--mute:#7a7b82;--line:#d8d5cf;--card:#fafaf8;--glass:rgba(215,225,240,.10);--edge:rgba(20,22,30,.62);--hi:rgba(255,255,255,.55);--or:#e5484d;--on-or:#ffffff;--mono:ui-monospace,"JetBrains Mono",SFMono-Regular,Menlo,Consolas,monospace;--sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e0f12;--ink:#ecedf1;--soft:#c3c5cc;--mute:#8d8f97;--line:#2a2c32;--card:#16171b;--glass:rgba(160,175,210,.07);--edge:rgba(220,226,240,.42);--hi:rgba(255,255,255,.10)}}
+:root{--bg:#0e0f12;--ink:#ecedf1;--soft:#c3c5cc;--mute:#8d8f97;--line:#2a2c32;--card:#16171b;--glass:rgba(160,175,210,.07);--edge:rgba(220,226,240,.42);--hi:rgba(255,255,255,.10);color-scheme:dark}
 :root[data-theme="dark"]{--bg:#0e0f12;--ink:#ecedf1;--soft:#c3c5cc;--mute:#8d8f97;--line:#2a2c32;--card:#16171b;--glass:rgba(160,175,210,.07);--edge:rgba(220,226,240,.42);--hi:rgba(255,255,255,.10)}
 *{box-sizing:border-box}html,body{margin:0}body{overflow-x:clip}body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5}a{color:inherit}button{font:inherit;color:inherit}
 .btn1{background:var(--or);color:var(--on-or);text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:700}
@@ -373,7 +374,7 @@ html[data-v=b] .wrap{padding-top:136px}
   if(items.length>1){var ol=el('ol','nl');items.slice(1,4).forEach(function(o){var li=el('li'),r=ok(o.link)?el('a'):el('div'),dd=new Date(o.date*1000),tt=el('time',null,day(dd,l,1));tt.dateTime=dd.toISOString();
    if(r.tagName==='A'){r.href=o.link;r.rel='noopener';r.target='_blank';r.setAttribute('data-goatcounter-click','news-open');}
    r.appendChild(tt);r.appendChild(el('b',null,String(o.text).split('\n')[0].slice(0,120)));li.appendChild(r);ol.appendChild(li);});nb.appendChild(ol);}}
- fetch('https://dv-form.dverdysh.workers.dev/news',{credentials:'omit'}).then(function(r){return r.ok?r.json():[]}).then(function(a){if(Array.isArray(a)){items=a.filter(function(x){return x&&typeof x.text==='string'&&x.text&&typeof x.date==='number'});draw();}}).catch(function(){});
+ fetch('https://dv-form.dverdysh.workers.dev/news',{credentials:'omit'}).then(function(r){return r.ok?r.json():[]}).then(function(a){if(Array.isArray(a)){items=a.filter(function(x){return x&&typeof x.text==='string'&&x.text&&typeof x.date==='number'&&!/#(тест|test|скрыть|hide|убрать)/i.test(x.text)&&!/^\s*(тест|test)[\s.!]*$/i.test(x.text)});draw();}}).catch(function(){});
  document.addEventListener('dvlang',function(){draw();});
 })();
 (function(){var W=document.getElementById('nw'),P=document.getElementById('news'),pill=document.getElementById('nwpill');if(!W)return;
