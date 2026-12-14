@@ -1,4 +1,4 @@
-# Search engines are welcome. Bots that collect content to train AI models are not.
+# Search engines and AI search (PerplexityBot) are welcome. Bots that collect content to train AI models are not.
 User-agent: GPTBot
 Disallow: /
 
@@ -15,9 +15,6 @@ User-agent: Google-Extended
 Disallow: /
 
 User-agent: Applebot-Extended
-Disallow: /
-
-User-agent: PerplexityBot
 Disallow: /
 
 User-agent: Bytespider
