@@ -2444,7 +2444,7 @@ function build(g){head();syncSnd();var X=P.querySelector('.gpx');X.textContent='
    op.forEach(function(c){var b=el('button','rr');b.type='button';var t=(c.querySelector('h3')||{}).textContent||'';b.appendChild(el('b',null,t.trim()));b.appendChild(el('span',null,c.dataset.st==='out'?'можно играть':'в разработке'));b.addEventListener('click',function(){swap(c)});r.appendChild(b)});
    if(lk)r.appendChild(el('p','rlk',(op.length?'И ещё ':'')+lk+' '+(lk%10==1&&lk%100!=11?'игра собирается':(lk%10>=2&&lk%10<=4&&(lk%100<10||lk%100>=20)?'игры собираются':'игр собираются'))+'. Названия появятся на анонсе.'));
    s3.appendChild(r);X.appendChild(s3);}}}
-function swap(c){if(!W.DVgp)return;var C=P.querySelector('.gpc');C.style.opacity='0';setTimeout(function(){W.DVgp.fill(c);W.DVgp.set(c);build(c);try{history.replaceState({gp:1},'','#igry/'+c.dataset.id)}catch(e){}C.scrollTop=0;C.style.opacity='';try{P.querySelector('#gph').focus({preventScroll:true})}catch(e){}},rm?0:180);}
+W.DVgpBuild=build;function swap(c){if(!W.DVgp)return;var C=P.querySelector('.gpc');C.style.opacity='0';setTimeout(function(){W.DVgp.fill(c);W.DVgp.set(c);build(c);try{history.replaceState({gp:1},'','#igry/'+c.dataset.id)}catch(e){}C.scrollTop=0;C.style.opacity='';try{P.querySelector('#gph').focus({preventScroll:true})}catch(e){}},rm?0:180);}
 new W['Muta'+'tionObserver'](function(){if(P.classList.contains('on')&&!P.dataset.b){P.dataset.b=1;build(W.DVgp&&W.DVgp.cur());}if(!P.classList.contains('on'))delete P.dataset.b;}).observe(P,{attributes:true,attributeFilter:['class']});
 W.DV16={build:build,swap:swap};
 })();
@@ -3203,6 +3203,23 @@ c.addEventListener('webglcontextlost',function(){dead=1;T.concat(po).forEach(fun
 W.DVshum=function(k,w,h){draw(k,w,h,40,[0,0],0);var e=D.createElement('canvas');e.width=w;e.height=h;e.getContext('2d').drawImage(c,0,c.height-h,w,h,0,0,w,h);return e.toDataURL('image/webp',.72)};
 
 })()}catch(e){console.error('trio shum',e)}}
+/* trio:poisk */
+if(document.documentElement.dataset.alt==='z'){try{(function(){
+/* 25.12 для поиска и ИИ: робот не нажимает «Войти», поэтому текст открытой по ссылке игры кладём в страницу сразу,
+   ещё под входом, и описание страницы держим на том же языке, что и заголовок. Человек видит прежний вход. */
+var D=document,W=window,m=D.querySelector('meta[name=description]'),ru=m?m.content:'',
+ pg=/sladkoe-shou/.test(location.pathname)?2:/igry\.html/.test(location.pathname)?1:0,
+ DS={en:['D. VERDYSH: indie games, design and code. Game catalogue, development news and a way to contact me.',
+   'Indie games by D. VERDYSH. Sweet Show is out, free to play in the browser. In development: a survival horror and a parody RPG.',
+   'Sweet Show: a cozy clicker about a candy studio. Free in the browser, on phone and PC. Screenshots, news and version history.'],
+  zh:['D. VERDYSH：独立游戏、设计与代码。游戏目录、开发动态和联系方式。',
+   'D. VERDYSH 的独立游戏目录。《Sweet Show》已发布，可在浏览器免费游玩。生存恐怖游戏和恶搞 RPG 正在开发中。',
+   'Sweet Show：关于糖果工作室的轻松点击游戏。浏览器免费游玩，支持手机和电脑。截图、更新内容和版本历史。']};
+function go(){var l=W.DVL||'ru',h=/^#igry\/([\w-]+)/.exec(location.hash);if(m)m.content=(DS[l]||[])[pg]||ru;
+ if(h&&W.DVgp&&W.DVgp.fill&&!D.body.classList.contains('v3')){var g=D.querySelector('#v3 .gc[data-id="'+h[1]+'"]');if(g)try{W.DVgp.fill(g);if(W.DVgp.set)W.DVgp.set(g);if(W.DVig&&W.DVig.logo){W.DVig.logo();W.DVig.snd()}if(W.DVgpBuild)W.DVgpBuild(g)}catch(e){}}}
+D.addEventListener('dvlang',function(){setTimeout(go,0)});go();
+
+})()}catch(e){console.error('trio poisk',e)}}
 /* trio:sintez */
 if(document.documentElement.dataset.alt==='m'){try{(function(){
 /* Claude (z): подсказка duet «Зажми куб и отпусти» + одно показательное сжатие после интро (раз за вкладку). */

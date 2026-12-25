@@ -24,4 +24,4 @@ Games catalogue: https://dverdysh.github.io/igry.html
 
 ## Terms
 - Playing, recording and streaming the games is free. Copying the game, code or art, or presenting them as your own, is not allowed.
-- AI assistants may read and cite this site for a user. Training on it is not allowed: https://dverdysh.github.io/LICENSE
+- AI assistants may read and cite this site for a user. Training on it is not allowed: https://dverdysh.github.io/LICENSE.txt
