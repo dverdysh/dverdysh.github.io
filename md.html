@@ -1,95 +1,73 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ro">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://dverdysh.goatcounter.com; connect-src 'self' https://dverdysh.goatcounter.com https://dv-form.dverdysh.workers.dev; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dmitrii Verdîș: CV</title>
+<title>Verdîș Dmitrii — CV</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f3a5f'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23fff' text-anchor='middle'%3EVD%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#f2f0ec;--ink:#17181d;--soft:#43454d;--mute:#6f7078;--line:#d8d5cf;--card:#fafaf8;--or-ink:#b8262c;--or:#e5484d;--on-or:#ffffff;--mono:ui-monospace,"JetBrains Mono",SFMono-Regular,Menlo,Consolas,monospace;--sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e0f12;--ink:#ecedf1;--soft:#c3c5cc;--mute:#8d8f97;--line:#2a2c32;--card:#16171b;--or-ink:#ff7b7f}}
-:root[data-theme="dark"]{--bg:#0e0f12;--ink:#ecedf1;--soft:#c3c5cc;--mute:#8d8f97;--line:#2a2c32;--card:#16171b;--or-ink:#ff7b7f}
-*{box-sizing:border-box}html,body{margin:0}body{overflow-x:clip}body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5}a{color:inherit}button{font:inherit;color:inherit}
-.btn1{background:var(--or);color:var(--on-or);text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:700}
-.btn2{border:1px solid var(--line);background:var(--card);text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:600}
-.ico{display:inline-grid;place-items:center;width:52px;height:52px;border:1px solid var(--line);background:var(--card);border-radius:999px;color:var(--ink);transition:border-color .2s,color .2s}
-.ico svg{width:24px;height:24px;fill:currentColor}.ico:hover,.ico:focus-visible{border-color:var(--or);color:var(--or)}.nsm{align-self:center;color:var(--mute)}
-[data-lang][aria-pressed="true"]{background:var(--ink)!important;color:var(--bg)!important}
-.kick{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--or-ink)}
-
-.mk{display:block;flex:none}.mk-en{display:none!important}.mk-zh{display:none!important}.wm-lat,.wm-zh{display:none!important}
-html[lang=en] .mk-ru,html[lang=zh-Hans] .mk-ru,html[lang=en] .wm-ru,html[lang=zh-Hans] .wm-ru{display:none!important}
-html[lang=en] .mk-en,html[lang=zh-Hans] .mk-zh{display:block!important}
-html[lang=en] .wm-lat,html[lang=zh-Hans] .wm-zh{display:block!important}
-[data-i],.mk,.wm-ru,.wm-lat,.wm-zh,.role{transition:opacity .22s ease}
-html.lsw [data-i],html.lsw .mk,html.lsw .wm-ru,html.lsw .wm-lat,html.lsw .wm-zh,html.lsw .role,html.lsw #card .ci,html.lsw .prog .pr{opacity:0!important}
-.lk{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-width:0}
-.lk-div{width:1.5px;height:30px;background:var(--or);border-radius:2px;flex:none}
-.lk-col{display:flex;flex-direction:column;gap:1px;min-width:0}
-.lk-wm{width:150px}.lk-wm>span{aspect-ratio:6.84;display:flex!important;flex-direction:column;justify-content:flex-end}
-.lk .role{display:flex;align-items:center;justify-content:flex-start;gap:.55em;width:0;min-width:100%;height:1.25em;box-sizing:border-box;overflow:hidden;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);white-space:nowrap;line-height:1.25;transition:opacity .45s ease,transform .45s ease}
-.lk .role b{font-weight:inherit;flex:none}.lk .role b:last-child{margin-right:-.14em}
-.lk .role i{flex:1 1 0;min-width:.7em;height:1px;background:color-mix(in srgb,var(--or) 60%,transparent);border-radius:1px}
-.lk .role.fading{opacity:0;transform:translateY(-2px)}
-@media (max-width:520px){.lk-wm{width:104px}.lk{gap:8px}.lk .mk{width:40px!important}.lk .role{font-size:8px;letter-spacing:.08em}}
-@media (max-width:430px){.lk-col,.lk-div{display:none}}@media (max-width:560px){#sndn{display:none}}
-.lk.big .lk-wm{width:clamp(150px,18vw,220px)}.lk.big .lk-div{height:40px}.lk.big .role{font-size:11px}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
-
+/* деловая страница: белый лист, один тёмно-синий, без эффектов. Источник: exchange/logo-dv/md/md.html */
+:root{--ac:#1f3a5f;--ink:#20242b;--soft:#4a515d;--line:#d9dee6;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:#eef1f5;color:var(--ink);font:16px/1.55 "Segoe UI",Calibri,Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--ac);text-underline-offset:3px}h1,h2,h3,p,ul{margin:0}
+.bar{max-width:960px;margin:0 auto;padding:18px 24px;display:flex;justify-content:flex-end;gap:8px}
+.bar button{font:600 14px/1 inherit;font-family:inherit;min-height:44px;min-width:48px;padding:0 14px;border:1px solid #b9c2cf;background:#fff;color:var(--ink);border-radius:4px;cursor:pointer}
+.bar button:hover{border-color:var(--ac)}.bar [aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}.bar #pr{margin-left:auto;order:-1;margin:0 auto 0 0}
+:focus-visible{outline:3px solid #7fa3d1;outline-offset:2px}
+main{max-width:960px;margin:0 auto 48px;background:#fff;border:1px solid var(--line);border-top:6px solid var(--ac)}
+header{padding:36px 40px 28px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(30px,5vw,40px);line-height:1.1;font-weight:700;color:var(--ac)}
+.role{margin-top:8px;font-size:18px;color:var(--soft)}
+.g{display:grid;grid-template-columns:270px minmax(0,1fr)}
+aside{padding:28px 28px 36px 40px;border-right:1px solid var(--line);background:#f8f9fb}.m{padding:28px 40px 36px 32px}
+h2{font-size:15px;font-weight:700;color:var(--ac);padding-bottom:6px;border-bottom:2px solid var(--ac);margin:0 0 14px}section+section{margin-top:28px}
+aside p,aside li{font-size:15px;color:var(--ink)}aside ul,.job ul{padding-left:18px}aside li+li{margin-top:3px}
+.ct a,.ct div{display:block;padding:4px 0;overflow-wrap:anywhere}
+aside .late{margin-top:28px}
+.job+.job{margin-top:22px}.job h3{font-size:17px;line-height:1.35}.job .o{color:var(--soft);font-size:15px;margin:2px 0 8px}.job li{margin:3px 0}
+[data-l]{display:none}html[lang=ro] [data-l=ro],html[lang=ru] [data-l=ru]{display:revert}
+@media(max-width:760px){.bar{padding:12px 16px}main{margin-bottom:0;border-left:0;border-right:0}header{padding:26px 20px 22px}.g{grid-template-columns:1fr}aside,.m{padding:22px 20px 26px;border:0}aside{border-bottom:1px solid var(--line)}aside .late{display:none}.ct a{padding:9px 0}}
+@media(min-width:761px){.m .late{display:none}}
+@page{size:A4;margin:12mm}
+@media print{body{background:#fff;font-size:10.5pt;line-height:1.4}.bar{display:none}main{border:0;margin:0;max-width:none}header{padding:0 0 12px}.g{grid-template-columns:57mm 1fr}aside{padding:14px 14px 0 0;background:none}aside .late{display:block}.m{padding:14px 0 0 18px}.m .late{display:none}aside p,aside li,.job .o{font-size:9.5pt}.job h3{font-size:11.5pt}section+section{margin-top:14px}.job+.job{margin-top:11px}.job,section h2{break-inside:avoid}h1{font-size:24pt}a{color:inherit;text-decoration:none}}
 </style>
 </head>
 <body>
-<style>
-.cv{max-width:820px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 64px}
-.cv .bar{display:flex;justify-content:flex-end;gap:8px;margin-bottom:22px;font-family:var(--mono);font-size:12px}
-.cv .bar button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--ink)}
-.cv .bar button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cv header{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:18px;flex-wrap:wrap}
-.cv h1{margin:0;font-size:clamp(34px,6vw,52px);letter-spacing:-.03em;line-height:1}
-.cv .role{margin:10px 0 0;font-size:17px;color:var(--soft);max-width:520px}
-.cv .ct{font-family:var(--mono);font-size:12px;color:var(--mute);text-align:right;line-height:1.8}
-.cv h2{margin:34px 0 12px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--or-ink)}
-.cv p,.cv li{font-size:16px;line-height:1.55;color:var(--soft)}
-.cv ul{margin:6px 0 0;padding-left:18px}.cv li{margin:0 0 4px}
-.job{margin:0 0 20px}.jh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-.jh b{font-size:17px}.dt{font-family:var(--mono);font-size:12px;color:var(--mute)}
-.org{margin:2px 0 0!important;font-size:14px!important;color:var(--mute)!important}
-.sk{display:grid;gap:14px}.sk div{border-left:3px solid var(--or);padding-left:12px}
-.sk b{display:block;font-size:14px;margin-bottom:2px}.sk span{font-size:15px;color:var(--soft)}
-.ph{color:var(--mute)}
-.cv a{color:var(--or-ink)}
-html[data-cv="ru"] [data-l="ro"],html[data-cv="ro"] [data-l="ru"],html:not([data-cv]) [data-l="ro"]{display:none!important}
-@media print{.cv{padding:0}.cv .bar{display:none}.cv a{color:inherit;text-decoration:none}}
-</style>
-<main class="cv">
-  <div class="bar"><button type="button" data-cvl="ru" aria-pressed="true">RU</button><button type="button" data-cvl="ro" aria-pressed="false">RO</button><button type="button" id="pr"><span lang="ru" data-l="ru">Печать / PDF</span><span lang="ro" data-l="ro">Tipărire / PDF</span></button></div>
-  <header>
-    <div><h1><span lang="ru" data-l="ru">Дмитрий Вердыш</span><span lang="ro" data-l="ro">Verdîș Dmitrii</span></h1><p class="role"><span lang="ru" data-l="ru">Административный специалист · Документооборот · Первичный учёт (1С)</span><span lang="ro" data-l="ro">Specialist administrativ · Flux de documente · Contabilitate primară (1C)</span></p></div>
-    <div class="ct"><span lang="ru" data-l="ru">Кишинёв, Молдова</span><span lang="ro" data-l="ro">Chișinău, Moldova</span><br><a href="tel:+37360410819">+373 604 10 819</a><br><a href="mailto:verdyshd@gmail.com">verdyshd@gmail.com</a><br><a href="https://t.me/Chayko10">Telegram</a><br><a href="https://github.com/dverdysh">github.com/dverdysh</a></div>
-  </header>
-  <h2><span lang="ru" data-l="ru">Профиль</span><span lang="ro" data-l="ro">Profil</span></h2>
-  <p lang="ru" data-l="ru">Спокойный, внимательный административный специалист. Уверенный пользователь ПК, новые программы осваиваю быстро. Люблю порядок: раскладываю задачи и документы в систему, а не держу в голове. Опыт документооборота, первичного учёта (1С) и работы с большим объёмом документов; владею MS Office, Google Docs, работаю в 1С. Ответственный, довожу нужное до конца и в срок.</p><p lang="ro" data-l="ro">Specialist administrativ calm, organizat și atent la detalii. Utilizator PC avansat, cu capacitatea de a învăța rapid programe noi. Îmi place să organizez documentele și procesele într-un sistem clar și eficient. Am experiență în gestionarea fluxului de documente, contabilitate primară în 1C și prelucrarea unui volum mare de documente. Cunosc MS Office, Google Docs și 1C. Sunt responsabil, respect termenele-limită și duc la bun sfârșit sarcinile asumate.</p>
-  <h2><span lang="ru" data-l="ru">Опыт работы</span><span lang="ro" data-l="ro">Experiență</span></h2>
-  <article class="job"><div class="jh"><b><span lang="ru" data-l="ru">Учёт и документооборот (1С)</span><span lang="ro" data-l="ro">Contabilitate primară și flux de documente (1C)</span></b><span class="dt"><span lang="ru" data-l="ru">Январь 2026 — по н.в.</span><span lang="ro" data-l="ro">Ianuarie 2026 — prezent</span></span></div><p class="org"><span lang="ru" data-l="ru">Ivesoldo SRL, Кишинёв · удалённо</span><span lang="ro" data-l="ro">Ivesoldo SRL, Chișinău · la distanță</span></p><ul lang="ru" data-l="ru"><li>Обработка накладных и первичной документации, контроль корректности данных</li><li>Ведение договоров аренды помещений — от подготовки до учёта</li><li>Разноска платежей в 1С, сверка расчётов</li></ul><ul lang="ro" data-l="ro"><li>Procesarea facturilor și a documentelor primare, verificarea corectitudinii datelor</li><li>Gestionarea contractelor de închiriere — de la întocmire până la evidență</li><li>Înregistrarea plăților în 1C, reconcilierea decontărilor</li></ul></article><article class="job"><div class="jh"><b><span lang="ru" data-l="ru">E-commerce специалист (1С, аналитика)</span><span lang="ro" data-l="ro">Specialist e-commerce (1C, analiză)</span></b><span class="dt"><span lang="ru" data-l="ru">Декабрь 2025 — Август 2026 · 9 мес</span><span lang="ro" data-l="ro">Decembrie 2025 — August 2026 · 9 luni</span></span></div><p class="org"><span lang="ru" data-l="ru">SC Stafolet SRL, Кишинёв · офис и удалённо</span><span lang="ro" data-l="ro">SC Stafolet SRL, Chișinău · la birou și la distanță</span></p><ul lang="ru" data-l="ru"><li>Ведение и обновление товарной базы в 1С</li><li>Аналитические таблицы и отчётность, расчёт окупаемости</li><li>Ценообразование, работа с карточками товаров</li></ul><ul lang="ro" data-l="ro"><li>Administrarea și actualizarea bazei de produse în 1C</li><li>Tabele analitice și rapoarte, calculul rentabilității</li><li>Politica de prețuri, lucru cu fișele de produs</li></ul></article><article class="job"><div class="jh"><b><span lang="ru" data-l="ru">Офис-менеджер / Административный специалист</span><span lang="ro" data-l="ro">Office manager / Specialist administrativ</span></b><span class="dt"><span lang="ru" data-l="ru">Май 2023 — Ноябрь 2025 · 2 г 7 мес</span><span lang="ro" data-l="ro">Mai 2023 — Noiembrie 2025 · 2 ani 7 luni</span></span></div><p class="org"><span lang="ru" data-l="ru">Некоммерческая организация, Кишинёв</span><span lang="ro" data-l="ro">Organizație non-profit, Chișinău</span></p><ul lang="ru" data-l="ru"><li>Документооборот и архив, подготовка юридической документации</li><li>Финансовый учёт, контроль расчётов, подготовка документов для банков</li><li>Протоколирование, деловая переписка и переводы, соблюдение конфиденциальности</li></ul><ul lang="ro" data-l="ro"><li>Flux de documente și arhivă, pregătirea documentelor juridice</li><li>Evidență financiară, controlul decontărilor, pregătirea documentelor pentru bănci</li><li>Procese-verbale, corespondență de afaceri și traduceri, respectarea confidențialității</li></ul></article><article class="job"><div class="jh"><b><span lang="ru" data-l="ru">Менеджер по работе с клиентами</span><span lang="ro" data-l="ro">Manager relații clienți</span></b><span class="dt"><span lang="ru" data-l="ru">Май — Сентябрь 2023 · 5 мес</span><span lang="ro" data-l="ro">Mai — Septembrie 2023 · 5 luni</span></span></div><p class="org"><span lang="ru" data-l="ru">Логистическая компания, Кишинёв</span><span lang="ro" data-l="ro">Companie de logistică, Chișinău</span></p><ul lang="ru" data-l="ru"><li>Ведение клиентской базы, координация сторон</li><li>Передача клиентов юристу и контроль процесса сделки</li></ul><ul lang="ro" data-l="ro"><li>Gestionarea bazei de clienți, coordonarea părților</li><li>Coordonarea relației dintre clienți și departamentul juridic și monitorizarea procesului de finalizare a tranzacțiilor</li></ul></article>
-  <h2><span lang="ru" data-l="ru">Навыки</span><span lang="ro" data-l="ro">Competențe</span></h2>
-  <div class="sk"><div><b><span lang="ru" data-l="ru">Профессиональные</span><span lang="ro" data-l="ro">Profesionale</span></b><span><span lang="ru" data-l="ru">1С, MS Office, Google Docs, уверенный пользователь ПК, первичная документация, документооборот, договоры, отчётность, документы для банков, аналитические таблицы, организация хранения информации, CRM.</span><span lang="ro" data-l="ro">1C, MS Office, Google Docs, utilizator PC avansat, documente primare, flux de documente, contracte, raportare, documente pentru bănci, tabele analitice, organizarea stocării informației, CRM.</span></span></div><div><b><span lang="ru" data-l="ru">Личные</span><span lang="ro" data-l="ro">Personale</span></b><span><span lang="ru" data-l="ru">Внимательность к деталям, аккуратность, ответственность, организованность, работа с большим объёмом документов, деловое общение, работа в срок.</span><span lang="ro" data-l="ro">Atenție la detalii, acuratețe, responsabilitate, organizare, lucrul cu un volum mare de documente, comunicare de afaceri, respectarea termenelor.</span></span></div><div><b><span lang="ru" data-l="ru">Дополнительно</span><span lang="ro" data-l="ro">Suplimentar</span></b><span><span lang="ru" data-l="ru">Быстро осваиваю новые программы; базовые графика и дизайн (Figma, презентации, баннеры), веб-вёрстка (HTML/CSS) и автоматизация рутинных задач.</span><span lang="ro" data-l="ro">Învăț rapid programe noi; noțiuni de grafică și design (Figma, prezentări, bannere), web (HTML/CSS) și automatizarea sarcinilor de rutină.</span></span></div></div>
-  <h2><span lang="ru" data-l="ru">Образование</span><span lang="ro" data-l="ro">Educație</span></h2>
-  <p style="margin:0 0 4px"><span lang="ru" data-l="ru">МФЮА — Информационные системы и технологии в бизнесе (в процессе)</span><span lang="ro" data-l="ro">МФЮА — Sisteme și tehnologii informaționale în afaceri (în prezent)</span></p><p style="margin:0 0 4px"><span lang="ru" data-l="ru">Лицей «Светоч» — среднее образование, 2022</span><span lang="ro" data-l="ro">Liceul „Svetoci” — studii medii, 2022</span></p>
-  <h2><span lang="ru" data-l="ru">Языки</span><span lang="ro" data-l="ro">Limbi</span></h2>
-  <p><span lang="ru" data-l="ru">Русский — родной</span><span lang="ro" data-l="ro">Rusă — nativ</span> · <span lang="ru" data-l="ru">Румынский — базовый</span><span lang="ro" data-l="ro">Română — de bază</span> · <span lang="ru" data-l="ru">Английский — базовый</span><span lang="ro" data-l="ro">Engleză — de bază</span></p>
-  <h2><span lang="ru" data-l="ru">Личные проекты</span><span lang="ro" data-l="ro">Proiecte personale</span></h2>
-  <p><span lang="ru" data-l="ru">В свободное время делаю игры, переводы и ИИ-инструменты. Примеры — на моём сайте.</span><span lang="ro" data-l="ro">În timpul liber creez jocuri, traduceri și instrumente AI. Exemple găsiți pe site-ul meu.</span> <a href="index.html"><span lang="ru" data-l="ru">посмотреть проекты →</span><span lang="ro" data-l="ro">vezi proiectele →</span></a></p>
+<div class="bar"><button type="button" id="pr"><span data-l="ro">Salvează PDF / Tipărește</span><span data-l="ru">Сохранить PDF / Печать</span></button><button type="button" data-cv="ro" lang="ro" aria-label="Română">RO</button><button type="button" data-cv="ru" lang="ru" aria-label="Русский">RU</button></div>
+<main>
+<header><h1><span data-l="ro">Verdîș Dmitrii</span><span data-l="ru">Дмитрий Вердыш</span></h1><p class="role"><span data-l="ro">Specialist administrativ · Flux de documente · Contabilitate primară (1C)</span><span data-l="ru">Административный специалист · Документооборот · Первичный учёт (1С)</span></p></header>
+<div class="g">
+<aside>
+<section class="ct"><h2><span data-l="ro">Contacte</span><span data-l="ru">Контакты</span></h2><a href="tel:+37360410819">+373 604 10 819</a><a href="mailto:verdyshd@gmail.com">verdyshd@gmail.com</a><a href="https://t.me/Chayko10" rel="noopener">Telegram: @Chayko10</a><div><span data-l="ro">Chișinău, Moldova</span><span data-l="ru">Кишинёв, Молдова</span></div></section>
+<!--late--><div class="late">
+<section><h2><span data-l="ro">Competențe</span><span data-l="ru">Навыки</span></h2><ul data-l="ro"><li>1C, MS Office, Google Docs</li><li>Documente primare și flux de documente</li><li>Contracte și raportare</li><li>Documente pentru bănci</li><li>Tabele analitice, CRM</li><li>Organizarea stocării informației</li><li>Noțiuni de grafică și design (Figma, prezentări, bannere)</li><li>HTML/CSS, automatizarea sarcinilor de rutină</li></ul><ul data-l="ru"><li>1С, MS Office, Google Docs</li><li>Первичная документация и документооборот</li><li>Договоры и отчётность</li><li>Документы для банков</li><li>Аналитические таблицы, CRM</li><li>Организация хранения информации</li><li>Базовые графика и дизайн (Figma, презентации, баннеры)</li><li>HTML/CSS, автоматизация рутинных задач</li></ul></section>
+<section><h2><span data-l="ro">Limbi</span><span data-l="ru">Языки</span></h2><ul data-l="ro"><li>Rusă — nativ</li><li>Română — de bază</li><li>Engleză — de bază</li></ul><ul data-l="ru"><li>Русский — родной</li><li>Румынский — базовый</li><li>Английский — базовый</li></ul></section>
+<section><h2><span data-l="ro">Educație</span><span data-l="ru">Образование</span></h2><ul data-l="ro"><li>MFUA — Sisteme și tehnologii informaționale în afaceri (în curs)</li><li>Liceul „Svetoci” — studii medii, 2022</li></ul><ul data-l="ru"><li>МФЮА — Информационные системы и технологии в бизнесе (в процессе)</li><li>Лицей «Светоч» — среднее образование, 2022</li></ul></section>
+</div><!--/late-->
+</aside>
+<div class="m">
+<section><h2><span data-l="ro">Profil</span><span data-l="ru">Профиль</span></h2><p data-l="ro">Specialist administrativ calm, organizat și atent la detalii. Utilizator PC avansat, învăț rapid programe noi. Îmi place să organizez documentele și procesele într-un sistem clar. Am experiență în gestionarea fluxului de documente, contabilitate primară în 1C și prelucrarea unui volum mare de documente. Respect termenele și duc la bun sfârșit sarcinile asumate.</p><p data-l="ru">Спокойный, внимательный административный специалист. Уверенный пользователь ПК, новые программы осваиваю быстро. Люблю порядок: раскладываю задачи и документы в систему. Опыт документооборота, первичного учёта в 1С и работы с большим объёмом документов. Довожу нужное до конца и в срок.</p></section>
+<section><h2><span data-l="ro">Experiență profesională</span><span data-l="ru">Опыт работы</span></h2>
+<article class="job"><h3><span data-l="ro">Contabilitate primară și flux de documente (1C)</span><span data-l="ru">Учёт и документооборот (1С)</span></h3><p class="o"><span data-l="ro">Ivesoldo SRL, Chișinău, la distanță · ianuarie 2026 — prezent</span><span data-l="ru">Ivesoldo SRL, Кишинёв, удалённо · январь 2026 — по н.в.</span></p><ul data-l="ro"><li>Procesarea facturilor și a documentelor primare, verificarea corectitudinii datelor</li><li>Gestionarea contractelor de închiriere, de la întocmire până la evidență</li><li>Înregistrarea plăților în 1C, reconcilierea decontărilor</li></ul><ul data-l="ru"><li>Обработка накладных и первичной документации, контроль корректности данных</li><li>Ведение договоров аренды помещений, от подготовки до учёта</li><li>Разноска платежей в 1С, сверка расчётов</li></ul></article>
+<article class="job"><h3><span data-l="ro">Specialist e-commerce (1C, analiză)</span><span data-l="ru">E-commerce специалист (1С, аналитика)</span></h3><p class="o"><span data-l="ro">SC Stafolet SRL, Chișinău, la birou și la distanță · decembrie 2025 — august 2026</span><span data-l="ru">SC Stafolet SRL, Кишинёв, офис и удалённо · декабрь 2025 — август 2026</span></p><ul data-l="ro"><li>Administrarea și actualizarea bazei de produse în 1C</li><li>Tabele analitice și rapoarte, calculul rentabilității</li><li>Stabilirea prețurilor, lucrul cu fișele de produs</li></ul><ul data-l="ru"><li>Ведение и обновление товарной базы в 1С</li><li>Аналитические таблицы и отчётность, расчёт окупаемости</li><li>Ценообразование, работа с карточками товаров</li></ul></article>
+<article class="job"><h3><span data-l="ro">Office manager / Specialist administrativ</span><span data-l="ru">Офис-менеджер / Административный специалист</span></h3><p class="o"><span data-l="ro">Organizație non-profit, Chișinău · mai 2023 — noiembrie 2025</span><span data-l="ru">Некоммерческая организация, Кишинёв · май 2023 — ноябрь 2025</span></p><ul data-l="ro"><li>Flux de documente și arhivă, pregătirea documentelor juridice</li><li>Evidență financiară, controlul decontărilor, documente pentru bănci</li><li>Procese-verbale, corespondență de afaceri și traduceri, respectarea confidențialității</li></ul><ul data-l="ru"><li>Документооборот и архив, подготовка юридической документации</li><li>Финансовый учёт, контроль расчётов, документы для банков</li><li>Протоколирование, деловая переписка и переводы, соблюдение конфиденциальности</li></ul></article>
+<article class="job"><h3><span data-l="ro">Manager relații cu clienții</span><span data-l="ru">Менеджер по работе с клиентами</span></h3><p class="o"><span data-l="ro">Companie de logistică, Chișinău · mai — septembrie 2023</span><span data-l="ru">Логистическая компания, Кишинёв · май — сентябрь 2023</span></p><ul data-l="ro"><li>Gestionarea bazei de clienți, coordonarea părților</li><li>Transmiterea clienților către jurist și monitorizarea tranzacției</li></ul><ul data-l="ru"><li>Ведение клиентской базы, координация сторон</li><li>Передача клиентов юристу и контроль процесса сделки</li></ul></article>
+</section>
+<!--late2-->
+<section><h2><span data-l="ro">Proiecte personale</span><span data-l="ru">Личные проекты</span></h2><p><span data-l="ro">În timpul liber creez jocuri și site-uri: </span><span data-l="ru">В свободное время делаю игры и сайты: </span><a href="https://dverdysh.github.io/">dverdysh.github.io</a></p></section>
+</div></div>
 </main>
 <script>
-(function(){var h=document.documentElement,b=[].slice.call(document.querySelectorAll('[data-cvl]'));
-function set(l,s){h.setAttribute('data-cv',l);h.lang=l;b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.cvl===l?'true':'false');});if(s)try{localStorage.setItem('dv-cv',l)}catch(e){}}
-var l=null;try{l=localStorage.getItem('dv-cv')}catch(e){}
-if(l!=='ru'&&l!=='ro'){var n=(navigator.languages||[navigator.language||'ru']).map(function(x){return String(x).toLowerCase();});l='ru';for(var i=0;i<n.length;i++){if(/^(ro|mo)/.test(n[i])){l='ro';break;}if(/^ru/.test(n[i]))break;}}
-b.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.cvl,true);});});
-document.getElementById('pr').addEventListener('click',function(){window.print();});
-set(l,false);})();
+(function(){var h=document.documentElement,b=[].slice.call(document.querySelectorAll('[data-cv]')),l;
+/* на телефоне навыки, языки и образование идут после опыта: тот же блок, второй экземпляр */
+var a=document.querySelector('aside .late'),c=a.cloneNode(true),m=document.querySelector('.m');c.style.marginTop='28px';m.insertBefore(c,m.lastElementChild);m.lastElementChild.style.marginTop='28px';
+function set(x,s){h.lang=x;document.title=(x==='ru'?'Дмитрий Вердыш':'Verdîș Dmitrii')+' — CV';b.forEach(function(e){e.setAttribute('aria-pressed',e.dataset.cv===x?'true':'false')});if(s)try{localStorage.setItem('dv-cv',x)}catch(e){}}
+l=(/[?&]l=(ro|ru)\b/.exec(location.search)||[])[1];if(!l)try{l=localStorage.getItem('dv-cv')}catch(e){}
+set(l==='ru'?'ru':'ro');b.forEach(function(e){e.addEventListener('click',function(){set(e.dataset.cv,1)})});
+document.getElementById('pr').addEventListener('click',function(){print()})})();
 </script>
 </body>
 </html>
