@@ -123,14 +123,16 @@ html.dv-enter:after{opacity:0;transition:opacity .55s ease .05s}
   function kal(CH,PT,MO,bt,L,f0,v0,rest){return function(bus){var lp=ctx.createBiquadFilter(),sv=ctx.createGain(),kb=ctx.createGain(),dl=ctx.createDelay(2),fb=ctx.createGain(),ef=ctx.createBiquadFilter(),k=0,at=3,was=-1;
    lp.type='lowpass';lp.frequency.value=f0;lp.Q.value=.3;lp.connect(bus);sv.gain.value=.5;lp.connect(sv);sv.connect(verb);
    kb.connect(bus);kb.connect(sv);dl.delayTime.value=bt*1.5;fb.gain.value=.34;ef.type='lowpass';ef.frequency.value=1100;kb.connect(dl);dl.connect(ef);ef.connect(fb);fb.connect(dl);fb.connect(bus);fb.connect(sv);
-   function nota(n,t,g){voice(kb,hz(n),t,1.7,g,'sine',.009);voice(kb,hz(n)*3,t,.22,g*.10,'sine',.004);voice(kb,hz(n)*1.003,t,1.1,g*.25,'triangle',.012)}
+   /* подложка держится ровно и перетекает в следующий аккорд: если ей дать затухнуть, ноты выскакивают из тишины на 16-20 дБ */
+   function rov(f,t,g,ty){var o=ctx.createOscillator(),a=ctx.createGain();o.type=ty;o.frequency.value=f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+2.4);a.gain.setValueAtTime(g,t+L-.2);a.gain.linearRampToValueAtTime(0,t+L+2.6);o.connect(a);a.connect(lp);o.start(t);o.stop(t+L+2.7)}
+   function nota(n,t,g){voice(kb,hz(n),t,1.9,g,'sine',.035);voice(kb,hz(n)*3,t,.25,g*.06,'sine',.012);voice(kb,hz(n)*1.003,t,1.2,g*.22,'triangle',.04)}
    return function(t){if(t<this.n)return;var c=CH[k%CH.length],q=k++;
-    c.forEach(function(m,i){voice(lp,hz(m),t+i*.18,L+2.2,(i?.015:.020)*v0,'sine',2.2);voice(lp,hz(m)*1.002,t+i*.18,L+2.2,.004*v0,'triangle',2.6)});
-    voice(lp,hz(c[0]+12),t,2.4,.012*v0,'sine',.05);voice(lp,hz(c[0]+19),t+L/2,2,.007*v0,'sine',.05);
+    c.forEach(function(m,i){rov(hz(m),t+i*.12,(i?.0095:.012)*v0,'sine');rov(hz(m)*1.002,t+i*.12,.0028*v0,'triangle')});
+    voice(lp,hz(c[0]+12),t,2.4,.009*v0,'sine',.12);voice(lp,hz(c[0]+19),t+L/2,2,.005*v0,'sine',.12);
     if(q>0&&Math.random()>=rest){var x=Math.random()*MO.length|0;if(x===was)x=(x+1)%MO.length;was=x;
      /* первая нота фразы — из аккорда и рядом с прошлой, чтобы мелодия шла плавно */
      var b=at,d=99;PT.forEach(function(n,i){if(c.some(function(m){return(n-m)%12===0})){var r=Math.abs(i-at)+Math.random()*2.5;if(r<d){d=r;b=i}}});
-     MO[x].forEach(function(z){at=Math.max(0,Math.min(PT.length-1,b+z[1]));nota(PT[at],t+z[0]*bt+(Math.random()-.5)*.012,(.022+Math.random()*.006)*v0)})}
+     MO[x].forEach(function(z){at=Math.max(0,Math.min(PT.length-1,b+z[1]));nota(PT[at],t+z[0]*bt+(Math.random()-.5)*.012,(.019+Math.random()*.005)*v0)})}
     this.n=t+L}}}
   SC.games=kal([[41,57,60,64],[45,55,60,64],[50,57,60,65],[46,57,62,65],[41,57,60,67],[52,55,60,67],[46,58,62,65],[48,55,60,65]],[65,67,69,72,74,77,79,81],
    [[[0,0],[1.5,1],[2,2]],[[0,2],[1,1],[3,0]],[[1,0],[1.5,2],[3,1]],[[0,0],[2,-1]],[[0,0],[1,1],[2,2],[4,1]],[[2,0]],[[0,1],[.5,0],[2,2]]],.75,6,950,1,.28);
