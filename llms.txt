@@ -1,16 +1,27 @@
 # D. VERDYSH
 
-> Creative Technologist: design, games and AI tools. Self-taught.
+> Personal site of Dmitry Verdysh, an indie developer from Moldova. Indie games, design and code. Languages: Russian, English, Chinese.
 
-The site is being rebuilt. Projects will be listed here soon.
+Games catalogue: https://dverdysh.github.io/igry.html
 
-## Games
-- Games section: https://dverdysh.github.io/igry.html
-- Sweet Show (Сладкое шоу), free HTML5 clicker: https://dverdysh.github.io/sladkoe-shou.html
+## Released games
+- [Sweet Show (Сладкое шоу)](https://d-verdysh.itch.io/sugarfall-sweet-show): free clicker about a candy studio. Runs in the browser on phone and PC, no account needed. Game languages: Russian, English. Version 13.2.10, 24 December 2026. Site page with features and version history: https://dverdysh.github.io/sladkoe-shou.html
+  - Press the lollipop to earn sugar, spend it in the shop, prepare the next show. No penalty for a missed day.
+  - Features: combo clicks, shop, falling-candy rounds, candy collection with trading, tours, teams of up to 8 players, weekly festival, earnings while away for up to 4 hours.
+  - Changes in 13.2.10: new look for the stage, shop, album, pass and festival; real instruments instead of electronic notes.
+  - Idea and decisions: Dmitry Verdysh. AI helped with the code and made the backgrounds. Music and sounds: Kevin MacLeod (CC BY 4.0), Mixkit.
+
+## In development
+- Survival horror, 3D. No title or date announced.
+- Parody RPG. No title or date announced.
 
 ## Contacts
+- Email: verdyshd@gmail.com
+- Telegram, direct messages: https://t.me/dvizh_verdysh?direct
+- Telegram channel with news: https://t.me/dvizh_verdysh
 - GitHub: https://github.com/dverdysh
 - itch.io: https://d-verdysh.itch.io/
-- Telegram (direct messages): https://t.me/dvizh_verdysh?direct
-- Telegram channel: https://t.me/dvizh_verdysh
-- Contact form: on the main page (reply by email)
+
+## Terms
+- Playing, recording and streaming the games is free. Copying the game, code or art, or presenting them as your own, is not allowed.
+- AI assistants may read and cite this site for a user. Training on it is not allowed: https://dverdysh.github.io/LICENSE

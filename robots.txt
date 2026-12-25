@@ -40,3 +40,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://dverdysh.github.io/sitemap.xml

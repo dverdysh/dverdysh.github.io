@@ -1,0 +1,3 @@
+ledency-test.gif - test clip (placeholder). Sprites: Super Candy Set, M484 Games, CC0 1.0
+https://opengameart.org/content/super-candy-set-m484-games
+Built with exchange/logo-dv/make_gif.py
