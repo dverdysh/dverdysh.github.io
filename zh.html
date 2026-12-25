@@ -118,11 +118,24 @@ html.dv-enter:after{opacity:0;transition:opacity .55s ease .05s}
    [[55,'sawtooth',.06],[55.4,'sawtooth',.06],[82.4,'sine',.04]].forEach(function(v){var o=ctx.createOscillator(),g=ctx.createGain();o.type=v[1];o.frequency.value=v[0];g.gain.value=v[2];o.connect(g);g.connect(lp);o.start(t);o.stop(t+L+.1);});
    lp.connect(out);out.connect(bus);out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.9,t+2);out.gain.setValueAtTime(.9,t+L-2);out.gain.linearRampToValueAtTime(0,t+L);
    lfo.start(t);lfo.stop(t+L+.1);this.n=t+L-2;};};
- /*myag*/(function(){function pad(CH,PEN,L,f0,v0){return function(bus){var lp=ctx.createBiquadFilter(),sv=ctx.createGain(),k=0;lp.type='lowpass';lp.frequency.value=f0;lp.Q.value=.3;lp.connect(bus);sv.gain.value=.55;lp.connect(sv);sv.connect(verb);
-  return function(t){if(t<this.n)return;var c=CH[k%CH.length],q=k++;c.forEach(function(m,i){voice(lp,hz(m),t+i*.22,L+1.6,(i?.020:.030)*v0,'sine',2.6);voice(lp,hz(m)*1.002,t+i*.22,L+1.6,.006*v0,'triangle',3)});
-   PEN[q%PEN.length].forEach(function(n){voice(lp,hz(n[1]),t+n[0],2.6,.017*v0,'sine',.07)});this.n=t+L}}}
-  SC.games=pad([[45,57,60,64,67],[41,53,57,60,64],[48,55,60,64,67],[43,55,59,62,66]],[[[2.2,76],[4.8,79]],[[3.1,72]],[[1.8,79],[3.4,76],[5.6,74]],[[2.7,71],[5.1,74]]],8,900,1);
-  SC.candy=pad([[48,55,60,64,71],[45,52,60,64,67],[41,53,57,60,64],[43,53,59,62,65]],[[[1,76],[2,79],[3,83],[5,79]],[[1,76],[2.5,72],[4,76]],[[1,77],[2,81],[3.5,79],[5,76]],[[1,74],[3,71],[4.5,74]]],6.6,1100,1.05)})();
+ /*myag*/(function(){
+  /* 25.12, круг 2 (Дмитрий: эмбиент ненавязчивый, приятно игровой). Мажор, тёплая подложка, тихая калимба с эхом. Фразы выбираются заново, поэтому круга не слышно; каждая третья доля примерно молчит */
+  function kal(CH,PT,MO,bt,L,f0,v0,rest){return function(bus){var lp=ctx.createBiquadFilter(),sv=ctx.createGain(),kb=ctx.createGain(),dl=ctx.createDelay(2),fb=ctx.createGain(),ef=ctx.createBiquadFilter(),k=0,at=3,was=-1;
+   lp.type='lowpass';lp.frequency.value=f0;lp.Q.value=.3;lp.connect(bus);sv.gain.value=.5;lp.connect(sv);sv.connect(verb);
+   kb.connect(bus);kb.connect(sv);dl.delayTime.value=bt*1.5;fb.gain.value=.34;ef.type='lowpass';ef.frequency.value=1100;kb.connect(dl);dl.connect(ef);ef.connect(fb);fb.connect(dl);fb.connect(bus);fb.connect(sv);
+   function nota(n,t,g){voice(kb,hz(n),t,1.7,g,'sine',.009);voice(kb,hz(n)*3,t,.22,g*.10,'sine',.004);voice(kb,hz(n)*1.003,t,1.1,g*.25,'triangle',.012)}
+   return function(t){if(t<this.n)return;var c=CH[k%CH.length],q=k++;
+    c.forEach(function(m,i){voice(lp,hz(m),t+i*.18,L+2.2,(i?.015:.020)*v0,'sine',2.2);voice(lp,hz(m)*1.002,t+i*.18,L+2.2,.004*v0,'triangle',2.6)});
+    voice(lp,hz(c[0]+12),t,2.4,.012*v0,'sine',.05);voice(lp,hz(c[0]+19),t+L/2,2,.007*v0,'sine',.05);
+    if(q>0&&Math.random()>=rest){var x=Math.random()*MO.length|0;if(x===was)x=(x+1)%MO.length;was=x;
+     /* первая нота фразы — из аккорда и рядом с прошлой, чтобы мелодия шла плавно */
+     var b=at,d=99;PT.forEach(function(n,i){if(c.some(function(m){return(n-m)%12===0})){var r=Math.abs(i-at)+Math.random()*2.5;if(r<d){d=r;b=i}}});
+     MO[x].forEach(function(z){at=Math.max(0,Math.min(PT.length-1,b+z[1]));nota(PT[at],t+z[0]*bt+(Math.random()-.5)*.012,(.022+Math.random()*.006)*v0)})}
+    this.n=t+L}}}
+  SC.games=kal([[41,57,60,64],[45,55,60,64],[50,57,60,65],[46,57,62,65],[41,57,60,67],[52,55,60,67],[46,58,62,65],[48,55,60,65]],[65,67,69,72,74,77,79,81],
+   [[[0,0],[1.5,1],[2,2]],[[0,2],[1,1],[3,0]],[[1,0],[1.5,2],[3,1]],[[0,0],[2,-1]],[[0,0],[1,1],[2,2],[4,1]],[[2,0]],[[0,1],[.5,0],[2,2]]],.75,6,950,1,.28);
+  SC.candy=kal([[48,55,59,64],[52,55,59,67],[53,57,60,64],[55,59,62,64],[45,55,60,64],[52,59,62,67],[50,57,60,65],[55,57,60,62]],[67,69,72,74,76,79,81,84],
+   [[[0,0],[1,1],[1.5,2],[3,1]],[[0,2],[.5,1],[1.5,0],[3,1]],[[1,0],[2,2],[2.5,1]],[[0,0],[1.5,2],[3,3]],[[0,1],[2,0]],[[0,0],[.5,1],[1,2],[2.5,0]]],.6,4.8,1100,1,.22)})();
  var NB=null;function nz(){if(!NB){var n=ctx.sampleRate,b=ctx.createBuffer(1,n,n),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;NB=b;}var s=ctx.createBufferSource();s.buffer=NB;return s;}
  function soft(t,g){var s=nz(),f=ctx.createBiquadFilter(),a=ctx.createGain();f.type='lowpass';f.frequency.value=1000;s.connect(f);f.connect(a);a.connect(fx);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(g,t+.003);a.gain.exponentialRampToValueAtTime(.0001,t+.06);s.start(t,Math.random()*.5);s.stop(t+.1);}
  function thump(t,f0,g,d){var o=ctx.createOscillator(),a=ctx.createGain();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f0*.45,t+d);o.connect(a);a.connect(fx);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(g,t+.005);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.05);}
