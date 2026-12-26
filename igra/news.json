@@ -1,0 +1,747 @@
+{
+  "badge": "v13.2.10",
+  "version": 13.29,
+  "note": "Файл можно править вручную: игра читает его без перезагрузки кода.",
+  "planned": [
+    {
+      "id": "v13.3",
+      "title": "Версия 13.3",
+      "titleEn": "Version 13.3",
+      "date": "7 декабря 2026",
+      "scheduledAt": "2026-12-07",
+      "items": [
+        "Следующая порция сезонного контента и новые задания студии.",
+        "Продолжение улучшений по результатам полного сезонного цикла."
+      ],
+      "itemsEn": [
+        "The next seasonal content drop and new studio objectives.",
+        "Further improvements based on a full seasonal cycle."
+      ]
+    },
+    {
+      "title": "Музыка и звук",
+      "titleEn": "Music and sound",
+      "items": [
+        "Больше фоновой музыки: отдельные темы для меню, кондитерской и самой игры.",
+        "Музыка в меню ставится на паузу, когда вкладка скрыта или игрок отошёл от игры."
+      ],
+      "itemsEn": [
+        "More background music: separate themes for the menu, the shop and the game itself.",
+        "Menu music pauses when the tab is hidden or the player steps away from the game."
+      ],
+      "id": "music-and-sound",
+      "scheduledAt": null
+    }
+  ],
+  "versions": [
+    {
+      "id": "v13.2.10",
+      "releasedAt": "2026-12-24",
+      "title": "Версия 13.2.10",
+      "titleEn": "Version 13.2.10",
+      "date": "24 декабря 2026",
+      "current": true,
+      "items": [
+        "Обновлены сцена, альбом, лавка, пропуск и фестиваль. Конфеты, товары, цены и правила остались прежними.",
+        "На сцене видно ближайшее улучшение: нажмите на карточку, чтобы открыть его в лавке.",
+        "Короткие сигналы теперь звучат живыми инструментами вместо электронных нот.",
+        "Пойманная конфета больше не засчитывает лишний клик по леденцу.",
+        "В окне itch.io кнопки и бегущая строка главного меню больше не перекрываются."
+      ],
+      "itemsEn": [
+        "The stage, album, shop, pass and festival have a new look. Candies, goods, prices and rules are unchanged.",
+        "The stage shows your next upgrade. Press the card to open it in the shop.",
+        "Short cues now use real instruments instead of electronic notes.",
+        "Catching a candy no longer counts as an extra click on the lollipop.",
+        "Main menu buttons and the running line no longer overlap in the itch.io window."
+      ]
+    },
+    {
+      "id": "v13.2.9",
+      "releasedAt": "2026-12-13",
+      "title": "Версия 13.2.9",
+      "titleEn": "Version 13.2.9",
+      "date": "13 декабря 2026",
+      "current": false,
+      "items": [
+        "Если при запуске на itch.io файл игры недоступен, загрузка повторится автоматически. При первом запуске больше нет лишнего сообщения об обновлении."
+      ],
+      "itemsEn": [
+        "The game retries loading if its script is temporarily unavailable on itch.io. The first launch no longer shows a false update alert."
+      ]
+    },
+    {
+      "id": "v13.2.8",
+      "releasedAt": "2026-12-13",
+      "title": "Версия 13.2.8",
+      "titleEn": "Version 13.2.8",
+      "date": "13 декабря 2026",
+      "current": false,
+      "items": [
+        "Леденец сразу откликается на нажатие. Щелчок слышен и при награде за десятый клик.",
+        "Крупные суммы критов читаются рядом с комбо. На узких экранах награды больше не закрывают быстрые действия.",
+        "Если открыть игру в двух вкладках, старая вкладка приостановится и предложит загрузить свежее сохранение."
+      ],
+      "itemsEn": [
+        "The lollipop responds as soon as you press it. The tap sound also plays alongside the tenth-click reward.",
+        "Large critical hits are easier to read beside the combo badge. Rewards leave quick actions accessible on narrow screens.",
+        "Opening the game in another tab pauses the older tab and lets you load the latest save."
+      ]
+    },
+    {
+      "title": "Версия 13.2.7",
+      "titleEn": "Version 13.2.7",
+      "date": "5 декабря 2026",
+      "current": false,
+      "items": [
+        "Снижена лишняя работа интерфейса при нажатиях: скрытые счётчики больше не анимируются, а неизменившиеся значки дохода не пересоздаются.",
+        "Список наград обновляется при открытии, не задерживая игру при получении достижения; сами награды и уведомления выдаются сразу.",
+        "Во встроенной игре на itch.io снимается блокировка ориентации, которую плеер задаёт при полноэкранном запуске. Отдельный запуск игры не изменён."
+      ],
+      "itemsEn": [
+        "Reduced redundant interface work during taps: hidden counters no longer animate and unchanged income icons are reused.",
+        "The awards list refreshes when opened instead of rebuilding during play; rewards and notifications still arrive immediately.",
+        "The embedded itch.io game releases the orientation lock applied by the player at fullscreen launch. Standalone play is unchanged."
+      ],
+      "id": "v13.2.7",
+      "releasedAt": "2026-12-05"
+    },
+    {
+      "title": "Версия 13.2.6",
+      "titleEn": "Version 13.2.6",
+      "date": "5 декабря 2026",
+      "current": false,
+      "items": [
+        "Главное меню помещается на узких экранах и в горизонтальном режиме телефона: служебные кнопки остаются доступны.",
+        "Подключены приватные приглашения в труппы, общение в реальном времени и выбранные аватары в профилях и рейтингах.",
+        "Исправлена регистрация фоновых push-уведомлений; доставка включается с разрешения игрока в поддерживаемом браузере.",
+        "Обновление установленной игры сохраняет локальный прогресс и не требует ручной очистки кеша."
+      ],
+      "itemsEn": [
+        "The main menu fits narrow screens and phone landscape layouts, keeping its utility buttons accessible.",
+        "Private troupe invitations, realtime social features and selected avatars in profiles and ratings are connected.",
+        "Background push registration is fixed; delivery requires player permission in a supported browser.",
+        "Updating the installed game preserves local progress without manually clearing the cache."
+      ],
+      "id": "v13.2.6",
+      "releasedAt": "2026-12-05"
+    },
+    {
+      "title": "Версия 13.2.5",
+      "titleEn": "Version 13.2.5",
+      "date": "28 ноября 2026",
+      "current": false,
+      "items": [
+        "В магазине покупка сразу надевает выбранный образ, без спора между старой и новой подсветкой.",
+        "Фестиваль стал понятнее: добавлены подсказки фаз, удобнее ловля на телефоне и спокойнее сообщения об окончании.",
+        "Вернули выбор входа через GitHub, Google, Discord и Apple, а также резервный список при недоступности настроек провайдеров.",
+        "Паспорта конфет стали спокойнее: технические подробности коллекции не мешают игре, а история и подарки остаются доступными."
+      ],
+      "itemsEn": [
+        "Buying a shop item now equips it immediately, without conflicting old and new selection highlights.",
+        "The festival is clearer, with phase hints, more comfortable phone catching, and calmer finish messages.",
+        "GitHub, Google, Discord, and Apple sign-in choices are back, with a fallback list when provider settings are unavailable.",
+        "Candy passports are calmer: collection internals no longer interrupt play, while history and gifting remain available."
+      ],
+      "id": "v13.2.5",
+      "releasedAt": "2026-11-28"
+    },
+    {
+      "title": "Версия 13.2.4",
+      "titleEn": "Version 13.2.4",
+      "date": "27 ноября 2026",
+      "current": false,
+      "items": [
+        "Труппы: до 8 артистов, вход только по приватному коду приглашения. Лидер может скопировать код или заменить его, тогда прежний перестаёт работать.",
+        "Недельные и особые наградные конфеты больше нельзя выставлять на обмен, предлагать в сделке или выбирать как ежедневный дубликат — даже если такие единицы остались с ранних версий.",
+        "Напоминания о пропуске и гастролях переехали в боковую панель и больше не дублируют срочные сообщения сцены.",
+        "Интерфейс труппы проверен реальными кликами и клавиатурой на телефоне и компьютере: коды не обрезаются, кнопки удобны для касания, ошибки понятны на русском и английском."
+      ],
+      "itemsEn": [
+        "Troupes: up to 8 artists, with invite-code-only joining. Leaders can copy the private code or rotate it, immediately invalidating the previous one.",
+        "Weekly and special reward candies can no longer be listed, offered in trades, or selected as daily duplicates, including legacy units from earlier versions.",
+        "Pass and tour reminders moved to the side rail and no longer duplicate urgent stage notices.",
+        "The troupe interface was checked with real pointer and keyboard input on phone and desktop layouts: codes fit, controls are touch-sized, and errors are clear in Russian and English."
+      ],
+      "id": "v13.2.4",
+      "releasedAt": "2026-11-27"
+    },
+    {
+      "title": "Версия 13.2.3",
+      "titleEn": "Version 13.2.3",
+      "date": "27 ноября 2026",
+      "current": false,
+      "items": [
+        "Исправление стабильности: устранена ошибка опубликованной сборки, которая могла мешать открытию новостей и других окон.",
+        "Исправленная сборка повторно проверена на телефоне: меню, клик по леденцу, новости и календарь работают без ошибок.",
+        "Обновлён кеш установленной игры, чтобы новая версия заменила предыдущую без ручной очистки."
+      ],
+      "itemsEn": [
+        "Stability fix: resolved a published-build error that could prevent News and other sheets from opening.",
+        "The corrected build was checked again on a phone: menu, lollipop click, News and Calendar work without errors.",
+        "The installed-game cache was updated so the new version replaces the previous one without manual clearing."
+      ],
+      "id": "v13.2.3",
+      "releasedAt": "2026-11-27"
+    },
+    {
+      "title": "Версия 13.2.2",
+      "titleEn": "Version 13.2.2",
+      "date": "27 ноября 2026",
+      "current": false,
+      "items": [
+        "Доступность: падающие конфеты больше не мешают клавиатурной навигации. Для ловли доступна отдельная кнопка, а на Фестивале можно использовать клавиши 1–4.",
+        "Телефон: обычные уведомления больше не перекрывают карточки наград и учитывают безопасную область экрана.",
+        "В подсказках улучшений точно показан прирост дохода и срок окупаемости с учётом сезона, звёзд и временных усилений.",
+        "Старт Сладкопада скрывает старые уведомления, а поставленный шоу-билет сразу сохраняется как потраченный и не возвращается после победы или поражения."
+      ],
+      "itemsEn": [
+        "Accessibility: falling candies no longer interrupt keyboard navigation. A separate catch button is available, and Festival lanes can be played with keys 1–4.",
+        "Phone: ordinary notifications no longer cover award cards and now respect the screen's safe area.",
+        "Upgrade tips now show the exact income gain and payback time, including season, stars and temporary boosts.",
+        "Starting Sugarfall dismisses older notifications, and a staked show ticket is saved as spent immediately without refunds after a win or loss."
+      ],
+      "id": "v13.2.2",
+      "releasedAt": "2026-11-27"
+    },
+    {
+      "title": "Версия 13.2.1",
+      "titleEn": "Version 13.2.1",
+      "date": "26 ноября 2026",
+      "current": false,
+      "items": [
+        "Сохранения: повреждённые данные больше не заменяются стартовыми, а ошибка хранилища видна игроку. Облачная синхронизация может продолжиться, даже если локальная запись недоступна.",
+        "Облако: размер сохранения проверяется до отправки, а повторные попытки после окончательного отказа не создают бесконечный цикл. Локальная игра продолжается.",
+        "Безопасность: новая выдача сертификатов приостановлена до появления надёжного серверного подтверждения владения. Коллекция сохранена, уже выданные сертификаты можно передавать.",
+        "Исправлены гонки при смене аккаунта. Новые личные диалоги теперь начинаются только после согласия обеих сторон.",
+        "Проверены сохранение после перезапуска, офлайн-запуск, обновление кеша и основные экраны на телефоне и компьютере."
+      ],
+      "itemsEn": [
+        "Saves: damaged data is no longer replaced by a fresh start, and storage failures are visible. Cloud sync can continue even when a local write is unavailable.",
+        "Cloud: save size is checked before upload, and final rejections no longer trigger endless retries. Local play continues.",
+        "Security: new certificate issuance is paused until the server can reliably verify ownership. Collections are preserved, and existing certificates remain transferable.",
+        "Account-switch races are fixed. New direct-message threads now require consent from both sides.",
+        "Restart persistence, offline launch, cache updates, and the main phone and desktop screens have been checked."
+      ],
+      "id": "v13.2.1",
+      "releasedAt": "2026-11-26"
+    },
+    {
+      "title": "Версия 13.2",
+      "titleEn": "Version 13.2",
+      "date": "25 ноября 2026",
+      "current": false,
+      "items": [
+        "Еженедельный Фестиваль Сладкопада: три попытки, честный серверный счёт, открытая таблица и сезонные награды. Гости могут смотреть, соревноваться — только зарегистрированные артисты.",
+        "Дружба теперь по согласию: заявка, принятие или отказ, без неожиданных подписок. Обмен открыт только взаимным друзьям.",
+        "Безопасный обмен дубликатами: сервер выбирает обычную конфету из уже открытых сертификатов, один дубликат в сутки; сделки подтверждают обе стороны и они выполняются атомарно.",
+        "Личные сообщения, диалоги с историей, непрочитанные, ответы, жалобы, mute и блокировка. Черновики сохраняются, а заблокировавший вас не сможет писать или читать ваши сообщения.",
+        "«Общение» собрано в единый стиль игры: пять понятных вкладок, удобный композит и нормальная прокрутка на телефонах.",
+        "Баланс: защита от долгой недачи, отдельный вес сезонных серий, честные сезонные окна и предел добычи вместо бесконечного раздувания цен.",
+        "Календарь обновлений показывает вышедшие версии и даты следующих; подписи купленных и полученных леденцов стали понятнее.",
+        "Публичный рейтинг открыт без входа, а вход нужен только для сохранения, друзей и соревнований. Профили и карточки делятся отдельной ссылкой.",
+        "Подсказки покупок показывают выгоду и окупаемость, коллекция стала читаемее, а Новое шоу и недельный титул вынесены в понятные отдельные экраны.",
+        "Исправлено: обучение больше не появляется после первых кликов и не перекрывает кнопки на телефоне."
+      ],
+      "itemsEn": [
+        "Weekly Sugarfall Festival: three attempts, server-checked scores, a public board and seasonal rewards. Guests can watch; only registered artists can compete.",
+        "Friendship now requires consent: send a request, then accept or decline it, with no surprise follows. Trading is open only to mutual friends.",
+        "Safe duplicate trading: the server picks an ordinary candy from certificates you already own and grants one duplicate per day; both sides confirm each deal and the transfer is atomic.",
+        "Direct messages with conversation history, unread markers, replies, reports, mute and blocking. Drafts stay saved, and anyone who blocks you cannot write to or read your messages.",
+        "Communication now matches the rest of the game: five clear tabs, a comfortable composer and reliable phone scrolling.",
+        "Balance: bad-luck protection, separate seasonal weighting, fair seasonal windows and a drop cap instead of endlessly inflating prices.",
+        "The update calendar lists released versions and upcoming dates, and purchased and earned lollipop labels are clearer.",
+        "Public ratings open without signing in; accounts are needed only for saves, friends and competitions. Profiles and cards have their own share links.",
+        "Purchase tips show value and payback time, the collection is easier to read, and New Show and the weekly title now have dedicated screens.",
+        "Fixed: the intro no longer appears after the first taps or covers phone controls."
+      ],
+      "id": "v13.2",
+      "releasedAt": "2026-11-25"
+    },
+    {
+      "title": "Версия 13.1",
+      "titleEn": "Version 13.1",
+      "date": "16 ноября 2026",
+      "current": false,
+      "items": [
+        "Промокоды студии: сахар, билеты, сезонные конфеты и стили. Лимиты, срок действия и число активаций проверяет сервер, а гостевым номерам коды не выдаются.",
+        "Сертификаты теперь можно дарить друзьям или продавать студии. Передача идёт через сервер: не больше 20 в день, сертификат покидает ваш реестр безвозвратно.",
+        "Сертификат печатается автоматически, как только конфета открыта. Для передачи он печатается в момент выбора «Подарить» или «Продать» — отдельной кнопки «запечатать» больше нет.",
+        "Подаренная конфета сразу открывается в коллекции получателя, а повторно выдать тот же сертификат уже нельзя.",
+        "Труппы: до 30 артистов, лидер сам передаёт знамя выбранному артисту с подтверждением, а при обычном уходе знамя достаётся самому раннему участнику. Вступить можно только в одну труппу.",
+        "Соревнования трупп: недельный и сезонный зачёт по сумме очков участников — во вкладке «Труппы» рядом с рейтингами.",
+        "В карточке труппы видны дата основания и состав с недельными очками. Нажатие на артиста открывает его визитку с кодом друга.",
+        "Афиша и магазин больше не меняют размер при переключении вкладок; исправлено наложение окон после визитки артиста.",
+        "Письмо о закрытии труппы получают все артисты из её истории, включая ушедших раньше: знамя, тег, девиз, итоги и дата основания остаются на память. История участия сохраняется с этого обновления; чеки промокодов тоже остаются в почте.",
+        "Афиша стала компактнее: вкладки «Квесты», «Шоу» и «Коллекция», а пропуск и гастроли маскота открываются сбоку отдельными окошками. Подсказка ведущего теперь только в игре.",
+        "Защита таблиц усилена: недельные очки считает база, комбо и сезоны растут только в правдоподобном темпе, редкость сертификата определяет сервер, а первый импорт ограничен возрастом аккаунта.",
+        "Недельная цель труппы и рейды: вклад берётся из уже проверенных очков доски, поэтому попросить очки у сервера нельзя. Планка недели заморожается на первом зачёте, а наградой становятся кубок и ограниченная конфета серии xg/xr, которую печатает сервер.",
+        "Рейд объявляет лидер: 48 часов на общую цель, потом труппа сутки отдыхает. Закрытый рейд приносит письмо всем участникам.",
+        "Студия берёт 10% с выкупа сертификата: часть сделки сгорает, поэтому на руки выходит меньше прайса. Условия — комиссия, лимит 20 передач в сутки и карантин полученного подарка в 24 часа — отдаёт сервер, а не текст в игре."
+      ],
+      "itemsEn": [
+        "Studio promo codes: sugar, tickets, seasonal candies and styles. Limits, dates and the number of activations are checked by the server, and guest acts cannot redeem them.",
+        "Certificates can now be gifted to friends or sold to the studio. Transfers go through the server: at most 20 a day, and the certificate leaves your registry for good.",
+        "A certificate prints automatically as soon as the candy is open. For a transfer it prints the moment you pick Gift or Sell — the separate seal button is gone.",
+        "A gifted candy opens in the recipient's collection right away, and the same certificate can never be issued again.",
+        "Troupes: up to 30 artists. The leader hands the banner to a member of their own choice after a confirmation, and on a plain exit it falls to the earliest member. One player can belong to a single troupe.",
+        "Troupe competitions: weekly and seasonal standings by the sum of member points — in the Troupes tab next to the ratings.",
+        "The troupe card shows its founding date and roster with weekly points. Tap an artist to open their visit card with a friend code.",
+        "The Billboard and shop no longer resize when switching tabs; overlapping windows after an artist visit card are fixed.",
+        "A troupe closure letter reaches every artist in its history, including former members: the banner, tag, motto, totals and founding date remain as a keepsake. Membership history is recorded from this update onward; promo receipts stay in the mailbox too.",
+        "The Billboard is tidier: the Quests, Show and Collection tabs stay inside, while the weekly pass and mascot tours open in their own windows from the side rail. The host's hint now lives only in the game.",
+        "Table protection is stronger: the database computes weekly points, combo and seasons only grow at a plausible pace, the server decides certificate rarity, and the first import is bounded by the account's age.",
+        "Weekly troupe goal and raids: contribution comes from points the ratings board already vetted, so nobody can ask the server for score. The weekly target freezes at the first credit, and the reward is a trophy plus a limited xg/xr candy the server mints itself.",
+        "The leader calls a raid: 48 hours for a shared goal, then the troupe rests for a day. A finished raid lands a letter in every participant's mailbox.",
+        "Studio buyouts now take a cut: 10% of the deal is burned, so the payout sits below the listed price. The terms — commission, 20 transfers a day, a 24-hour hold on a gifted certificate — come from the server, not from game text."
+      ],
+      "id": "v13.1",
+      "releasedAt": "2026-11-16"
+    },
+    {
+      "title": "Версия 13.0",
+      "titleEn": "Version 13.0",
+      "date": "16 ноября 2026",
+      "current": false,
+      "items": [
+        "Конфеты, стили и награды собраны в серии: часть открывается только с определённого шоу или в свой сезон — старые варианты никуда не исчезли.",
+        "У каждой серии свои вкусы и рецепты, так что коллекция растёт до сотен позиций и не повторяется.",
+        "Прокачка стала серьёзнее: последние уровни требуют долгих накоплений, а каждое новое шоу поднимает цены на 18%.",
+        "Бонус коллекции теперь растёт с затуханием — каждая новая конфета добавляет меньше, всего до +90% к доходу.",
+        "Витрина дня: за сахарки можно перемешать предложения, цена растёт с каждым обновлением, а премиум-перемешивание гарантирует редкую конфету.",
+        "Кнопки «На шоу» и «Пропуск» переехали в правый рейл игры — они всегда под рукой, а напоминания о них больше не мешают кликать."
+      ],
+      "itemsEn": [
+        "Candies, styles and awards now form series: some unlock only after a certain show or in their own season — old variants stay untouched.",
+        "Every series has its own tastes and recipes, so the collection grows into hundreds of items without repeats.",
+        "Upgrades are more serious: the last levels need long savings, and every new show raises prices by 18%.",
+        "The collection bonus now has diminishing returns — each new candy adds less, up to +90% income in total.",
+        "Today's counter: sugar can reshuffle the offers, the price grows with every refresh, and a premium shuffle guarantees a rare candy.",
+        "The New Show and Pass buttons moved to the game's right rail — always within reach, and their reminders no longer get in the way of tapping."
+      ],
+      "id": "v13.0",
+      "releasedAt": "2026-11-16"
+    },
+    {
+      "title": "Версия 12.9",
+      "titleEn": "Version 12.9",
+      "date": "16 ноября 2026",
+      "current": false,
+      "items": [
+        "Награды в альманахе теперь выглядят как карточки альбома: фольга и блик на иконке переливаются, как в игре.",
+        "В «Что нового» появилась вкладка «Планируется» — туда попадает только то, что объявляет студия.",
+        "Исправлено: уже открытая недельная конфета или стиль больше не помечаются как новые при повторной выдаче.",
+        "Исправлен уголок реплики ведущего: хвост пузыря больше не отходит от рамки."
+      ],
+      "itemsEn": [
+        "Almanac awards now look like album cards: the foil and the icon sheen shimmer just like in the game.",
+        "The What's New sheet has a new Planned tab — only studio announcements go there.",
+        "Fixed: a weekly candy or style you already own is no longer marked as new when granted again.",
+        "Fixed the host bubble tail so the corner no longer detaches from the frame."
+      ],
+      "id": "v12.9",
+      "releasedAt": "2026-11-16"
+    },
+    {
+      "title": "Версия 12.8",
+      "titleEn": "Version 12.8",
+      "date": "16 ноября 2026",
+      "current": false,
+      "items": [
+        "Конфеты больше не повторяются: новая раздача партий исключает дубли вкусов внутри партии и повтор пары «вкус + форма» во всей коллекции.",
+        "Добавлены вкусы — кокосовый, малиновый, кофейный, лимонный, арбузный, виноградный, абрикосовый, ежевичный — и формы: монетка, овал, капелька, ромбик.",
+        "Классических имён стало 120, вкус у каждого свой: подпись сорта больше не повторяется у разных конфет.",
+        "Стили леденца разнообразнее: у партий свой силуэт и узор, у недельных выпусков — собственный сдвиг оттенка.",
+        "Альманах: паспорт конфеты открывается по клику, перед разделами появился разбор генераторов, награды выглядят как в игре.",
+        "В альманахе вместо сезонов — карточки артиста, плюс две новые главы: реестр сертификатов и вырезанный контент."
+      ],
+      "itemsEn": [
+        "Candies no longer repeat: the new batch deal rules out duplicate flavours inside a batch and repeated flavour-plus-form pairs across the collection.",
+        "New flavours — coconut, raspberry, coffee, lemon, watermelon, grape, apricot, blackberry — and new forms: coin, oval, drop, diamond.",
+        "There are now 120 classic names, each with its own taste, so different candies no longer share a taste line.",
+        "Lollipop styles are more varied: every batch has its own silhouette and pattern, and weekly releases shift their hue on their own.",
+        "The almanac: click any candy for its passport, every generator section opens with an explanation, and awards look like they do in the game.",
+        "Artist cards replaced the seasons section in the almanac, plus two new chapters: the certificate registry and the cut content."
+      ],
+      "id": "v12.8",
+      "releasedAt": "2026-11-16"
+    },
+    {
+      "title": "Версия 12.7",
+      "titleEn": "Version 12.7",
+      "date": "15 ноября 2026",
+      "current": false,
+      "items": [
+        "В паспорте открытой конфеты появился сертификат: сервер сам выдаёт номер и считает хэш — подделать нельзя.",
+        "Сертификаты выдаются в онлайн-аккаунте и сохраняются в облаке вместе с прогрессом; гостям — после регистрации.",
+        "Счётчик сертификатов и последний номер видны в профиле артиста."
+      ],
+      "itemsEn": [
+        "Unlocked candy passports now include a certificate: the server assigns the serial and computes the hash — it cannot be forged.",
+        "Certificates are issued to online accounts and saved to the cloud with your progress; guests get them after signing up.",
+        "The profile shows how many certificates you own and the latest serial."
+      ],
+      "id": "v12.7",
+      "releasedAt": "2026-11-15"
+    },
+    {
+      "title": "Версия 12.6",
+      "titleEn": "Version 12.6",
+      "date": "15 ноября 2026",
+      "current": false,
+      "items": [
+        "Название конфеты теперь описывает её вид: покрытие и посыпка берутся из вкуса, а не выбираются случайно.",
+        "Ледяные сорта блестят инеем, золотые — фольгой, бархатные — пудрой, а посыпка совпадает с вкусом."
+      ],
+      "itemsEn": [
+        "A candy’s name now describes how it looks: the finish and topping come from its flavour instead of being picked at random.",
+        "Icy kinds glisten with frost, golden ones with foil, velvet ones with powder — and the topping matches the flavour."
+      ],
+      "id": "v12.6",
+      "releasedAt": "2026-11-15"
+    },
+    {
+      "title": "Версия 12.5",
+      "titleEn": "Version 12.5",
+      "date": "15 ноября 2026",
+      "current": false,
+      "items": [
+        "Установка теперь в один шаг: после «Открыть игру» окно установки открывается само — остаётся подтвердить.",
+        "Подсказку ведущего можно вызвать в любой момент: кнопка «?» в игре и «Подсказка» в меню. Пузырь переезжает к тому, о чём говорит ведущий, и больше не закрывает это.",
+        "Копирование ссылки осталось только страховкой на случай, если браузер заблокирует новую вкладку."
+      ],
+      "itemsEn": [
+        "Install is now a single step: after “Open the game” the install window opens by itself — you just confirm.",
+        "The host's hint can be called anytime: the “?” button in the game and “Hint” in the menu. The bubble travels to whatever the host talks about and no longer covers it.",
+        "Copying the link is now only a fallback in case the browser blocks the new tab."
+      ],
+      "id": "v12.5",
+      "releasedAt": "2026-11-15"
+    },
+    {
+      "title": "Версия 12.4",
+      "titleEn": "Version 12.4",
+      "date": "15 ноября 2026",
+      "current": false,
+      "items": [
+        "Внутри itch.io кнопка установки больше не копирует ссылку: она сразу открывает игру на своём адресе в новой вкладке — остаётся нажать «Установить».",
+        "Если браузер блокирует новую вкладку, адрес копируется сам, как раньше."
+      ],
+      "itemsEn": [
+        "Inside itch.io the install button no longer copies a link: it opens the game at its own address in a new tab, so you just press “Install”.",
+        "If the browser blocks the new tab, the address is copied automatically as before."
+      ],
+      "id": "v12.4",
+      "releasedAt": "2026-11-15"
+    },
+    {
+      "title": "Версия 12.3",
+      "titleEn": "Version 12.3",
+      "date": "14 ноября 2026",
+      "current": false,
+      "items": [
+        "Если на аккаунте карьера больше, чем на устройстве, игра сама предложит синхронизировать кассу — можно согласиться или отказаться.",
+        "В карточке профиля видно, сколько «за всё время» в рейтинге и сколько здесь, в игре."
+      ],
+      "itemsEn": [
+        "If the account career is bigger than this device, the game offers to sync the wallet — accept or decline.",
+        "The profile card shows the all-time total on the board next to the local one."
+      ],
+      "id": "v12.3",
+      "releasedAt": "2026-11-14"
+    },
+    {
+      "title": "Версия 12.2",
+      "titleEn": "Version 12.2",
+      "date": "14 ноября 2026",
+      "current": false,
+      "items": [
+        "Ведущий переехал внутрь карточки обучения: говорит вместе с ней и больше не повторяет текст дважды.",
+        "Текст знакомства печатается по буквам со звуком голоса, как в старой аркаде.",
+        "Сладкопад не начинается посреди обучения: он подождёт, пока вы закончите знакомство.",
+        "Подсказка первого Сладкопада не закрывает падающие конфеты — их можно ловить прямо сквозь неё."
+      ],
+      "itemsEn": [
+        "The host now lives inside the tour card: he talks along with it and no longer repeats the text twice.",
+        "Tour text types out letter by letter with speech blips, like an old arcade game.",
+        "Sugarfall no longer begins in the middle of the tour: it waits until you finish the hint.",
+        "The first-Sugarfall hint no longer covers falling candies — you can catch them right through it."
+      ],
+      "id": "v12.2",
+      "releasedAt": "2026-11-14"
+    },
+    {
+      "title": "Версия 12.1",
+      "titleEn": "Version 12.1",
+      "date": "14 ноября 2026",
+      "current": false,
+      "items": [
+        "Знакомство с игрой больше не зависает: кнопка «Дальше» работает, шаги подсвечивают нужные кнопки, а «Играть» и первый клик продвигают обучение сами.",
+        "Установка внутри itch.io больше не открывает игру на другом адресе: окно показывает шаги и копирует ссылку.",
+        "Облачное сохранение включено: после входа по почте прогресс подтягивается на другом устройстве."
+      ],
+      "itemsEn": [
+        "The first-run tour no longer hangs: “Next” works, each step highlights the right button, and Play plus the first tap advance it automatically.",
+        "Install inside itch.io no longer opens the game at another address: the sheet shows the steps and copies the link.",
+        "Cloud saves are live: after signing in by email, progress follows you to another device."
+      ],
+      "id": "v12.1",
+      "releasedAt": "2026-11-14"
+    },
+    {
+      "title": "Версия 12",
+      "titleEn": "Version 12",
+      "date": "14 ноября 2026",
+      "current": false,
+      "items": [
+        "Пролог от ведущего: первое знакомство с кликом, Сладкопадом, магазином и гастролями.",
+        "Первый Сладкопад объясняется отдельной подсказкой — ловить конфеты и ставить билет.",
+        "Новое шоу стало обязательным шагом: каждое открывает ещё три партии конфет и стилей.",
+        "36 партий и 216 конфет: генератор расширен, редкие сорта не заканчиваются.",
+        "Сезонные эксклюзивы: конфета и стиль за каждое завершённое шоу, их нельзя получить случайно.",
+        "Недельные эксклюзивы: конфета и стиль только за полки недельного пропуска.",
+        "В коллекции появилась вкладка «Особые» — эксклюзивы отдельно от обычных.",
+        "Профили игроков в рейтингах: нажмите на строку и увидите коллекцию и сезон.",
+        "Код друга теперь копируется даже внутри itch — с запасным способом через буфер обмена.",
+        "Подсказка ведущего больше не обрезается на узких экранах.",
+        "«Что нового» обновляется само, а бейдж и иконка приложения показывают свежую версию.",
+        "В альманахе у каждого сезона есть кнопка «Поделиться карточкой»."
+      ],
+      "itemsEn": [
+        "A host-led prologue: first steps with tapping, Sugarfall, the shop and tours.",
+        "The first Sugarfall is explained by its own hint: catch candies and stake a ticket.",
+        "A new show is now a mandatory step: each one unlocks three more candy and style batches.",
+        "36 batches and 216 candies: the generator is expanded, rare sorts never run out.",
+        "Season exclusives: a candy and a style for every finished show, impossible to get by chance.",
+        "Weekly exclusives: a candy and a style only from weekly pass shelves.",
+        "The collection has an \"Exclusive\" tab — specials kept apart from regular items.",
+        "Player profiles in the ratings: tap a row to see collection and season.",
+        "Friend codes now copy even inside itch, with a clipboard fallback.",
+        "The host's speech bubble no longer gets clipped on narrow screens.",
+        "\"What's new\" refreshes itself, and the badge and app icon show the latest version.",
+        "Every season in the almanac has a \"Share the card\" button."
+      ],
+      "id": "v12",
+      "releasedAt": "2026-11-14"
+    },
+    {
+      "title": "Версия 11",
+      "titleEn": "Version 11",
+      "date": "13 ноября 2026",
+      "items": [
+        "Напоминалки теперь появляются прямо во время игры — маленькие карточки с быстрым действием.",
+        "«Что нового» и «Новости» теперь разные окна; лента получила ники, аватары и реакции.",
+        "Живые рейтинги за всё время и за неделю: аккаунт по почте, друзья по коду, синхронизация очков между устройствами.",
+        "Гостевой номер: играйте без регистрации — ник и леденцовый аватар придумаются сами и сразу попадут в таблицу.",
+        "Язык интерфейса: авто по браузеру, русский или английский.",
+        "Мягкая защита от автокликеров: живому игроку она не мешает.",
+        "Новая иконка игры, позы маскота и бесшовная лента в меню."
+      ],
+      "itemsEn": [
+        "Reminders now appear right during the game — small cards with a quick action.",
+        "\"What's new\" and \"News\" are separate windows; the feed has nicknames, avatars and reactions.",
+        "Live all-time and weekly ratings: an email account, friends by code, score sync across devices.",
+        "Guest act: play without signing up — a name and a candy avatar are invented for you and go straight onto the board.",
+        "Interface language: auto by browser, Russian or English.",
+        "Gentle auto-clicker protection that does not get in a human player's way.",
+        "A new game icon, mascot poses and a seamless menu ticker."
+      ],
+      "current": false,
+      "id": "v11",
+      "releasedAt": "2026-11-13"
+    },
+    {
+      "title": "Версия 10",
+      "titleEn": "Version 10",
+      "date": "13 ноября 2026",
+      "items": [
+        "Недельный пропуск: 3–5 целей, очки и четыре полки — билеты, касса, уникальный стиль и титул.",
+        "Маскот уезжает на гастроли на 2, 4 или 8 реальных часов и возвращается с конфетами.",
+        "Ставка в Сладкопаде: шоу-билет удваивает добычу или сгорает.",
+        "Рейтинги в главном меню — пока демонстрационная таблица.",
+        "Коллекция переключается между конфетами, леденцами и общим списком.",
+        "Метки НОВОЕ у свежих стилей, наград и конфет — только на 72 часа."
+      ],
+      "itemsEn": [
+        "Weekly pass: 3–5 goals, points and four shelves — tickets, cash, a unique style and a title.",
+        "The mascot leaves on a 2, 4 or 8 real-hour tour and returns with candies.",
+        "Sugarfall stake: a show ticket doubles the loot or burns.",
+        "Ratings in the main menu — a demo table for now.",
+        "Collection switches between candies, lollipops and a combined list.",
+        "NEW badges on fresh styles, awards and candies — for 72 hours only."
+      ],
+      "current": false,
+      "id": "v10",
+      "releasedAt": "2026-11-13"
+    },
+    {
+      "title": "Версия 9",
+      "titleEn": "Version 9",
+      "date": "12 ноября 2026",
+      "items": [
+        "Комбо растёт до 40 и получает пять ступеней: от «Разогрева» до «Легенды».",
+        "Три вида критов: обычный ×2,5, сочный ×4 и супер-крит ×8 с долгим смехом зала.",
+        "Музыка на время смеха полностью замолкает, а треков стало девять.",
+        "Стили леденца дают собственные эффекты: лёд, искры, золото, бархат, перламутр.",
+        "Награды артиста выходят афишными мини-карточками одного размера."
+      ],
+      "itemsEn": [
+        "Combo grows to 40 and gets five tiers, from Warm-up to Legend.",
+        "Three crits: regular ×2.5, juicy ×4 and super-crit ×8 with a long hall laugh.",
+        "Music fully mutes during laughter, and there are nine tracks now.",
+        "Lollipop styles add their own effects: ice, sparks, gold, velvet, pearl.",
+        "Artist awards appear as billboard mini-cards of one size."
+      ],
+      "current": false,
+      "id": "v9",
+      "releasedAt": "2026-11-12"
+    },
+    {
+      "title": "Версия 8",
+      "titleEn": "Version 8",
+      "date": "11 ноября 2026",
+      "items": [
+        "Уникальные названия конфет, вкус и аромат в паспорте.",
+        "Поиск, фильтры и режим «По партиям» в коллекции.",
+        "Стили покупаются в магазине, выбор — только в «Афише»."
+      ],
+      "itemsEn": [
+        "Unique candy names, taste and aroma in the passport.",
+        "Search, filters and a \"By batches\" mode in the collection.",
+        "Styles are bought in the shop and equipped in Billboard."
+      ],
+      "current": false,
+      "id": "v8",
+      "releasedAt": "2026-11-11"
+    }
+  ],
+  "social": [
+    {
+      "id": "studio-pinned",
+      "author": "Студия №8",
+      "authorEn": "Studio No. 8",
+      "handle": "@sweet_show",
+      "time": "2 ч",
+      "timeEn": "2h",
+      "avatar": "#8a1c3d",
+      "initials": "С8",
+      "tag": "studio",
+      "pinned": true,
+      "text": "Сегодня в 20:00 — большой Сладкопад. Готовьте пальцы и билеты: в этот раз ставка удваивает сбор, а золотая конфета падает чаще.",
+      "textEn": "Tonight at 20:00 — a big Sugarfall. Get your fingers and tickets ready: this time the stake doubles the take and the golden candy drops more often.",
+      "candy": "gold",
+      "mediaTitle": "Золотая",
+      "mediaTitleEn": "Golden",
+      "mediaText": "Редкая · падает чаще",
+      "mediaTextEn": "Rare · drops more often",
+      "likes": 342,
+      "replies": 28,
+      "reply": {
+        "name": "Мадам Зефир",
+        "text": "Уже отложила три билета. Не подведите!"
+      },
+      "replyEn": {
+        "name": "Madame Zephyr",
+        "text": "I have three tickets set aside. Do not let me down!"
+      }
+    },
+    {
+      "id": "collection-4",
+      "author": "Мадам Зефир",
+      "authorEn": "Madame Zephyr",
+      "handle": "@madame_zefir",
+      "time": "48 мин",
+      "timeEn": "48m",
+      "avatar": "#0d7777",
+      "initials": "МЗ",
+      "tag": "collection",
+      "text": "Наконец закрыла четвёртую партию! «Мятный дивертисмент» — самый красивый узор в коллекции. Осталось три конфеты до золотой рамки.",
+      "textEn": "Finally finished batch four! \"Mint Divertissement\" is the prettiest pattern in my collection. Three candies left to the golden frame.",
+      "candy": "mint",
+      "mediaTitle": "Мята",
+      "mediaTitleEn": "Mint",
+      "mediaText": "Партия 4 · 3 / 3",
+      "mediaTextEn": "Batch 4 · 3 / 3",
+      "likes": 96,
+      "replies": 11
+    },
+    {
+      "id": "stake-talk",
+      "author": "Сэр Леденец",
+      "authorEn": "Sir Lollipop",
+      "handle": "@sir_lollipop",
+      "time": "1 ч",
+      "timeEn": "1h",
+      "avatar": "#a5163f",
+      "initials": "СЛ",
+      "tag": "live",
+      "text": "Кто ещё ставит билет на каждом Сладкопаде? Пять раз подряд выиграл, шестой — сгорел. Но ощущение, когда ×2, того стоит.",
+      "textEn": "Who else stakes a ticket on every Sugarfall? Won five times in a row, the sixth burned. But that ×2 feeling is worth it.",
+      "likes": 74,
+      "replies": 23,
+      "reply": {
+        "name": "Дядюшка Сироп",
+        "text": "Я ставлю только когда шкала полная два раза за вечер."
+      },
+      "replyEn": {
+        "name": "Uncle Syrup",
+        "text": "I only stake when the bar fills twice in one evening."
+      }
+    },
+    {
+      "id": "contest-shot",
+      "author": "Вивьен Ваниль",
+      "authorEn": "Vivienne Vanilla",
+      "handle": "@viven_vanilla",
+      "time": "3 ч",
+      "timeEn": "3h",
+      "avatar": "#b98a2a",
+      "initials": "ВВ",
+      "tag": "contest",
+      "text": "Мой кадр для конкурса «Лучший Сладкопад»: поймала 38 конфет и финальный ×4. Кто больше? Показывайте свои скриншоты в ответах.",
+      "textEn": "My shot for the \"Best Sugarfall\" contest: caught 38 candies and the final ×4. Who beat that? Show your screenshots in the replies.",
+      "candy": "swirl",
+      "mediaTitle": "Вихрь",
+      "mediaTitleEn": "Swirl",
+      "mediaText": "Кадр недели · 38 конфет",
+      "mediaTextEn": "Shot of the week · 38 candies",
+      "likes": 210,
+      "replies": 37
+    },
+    {
+      "id": "gold-style",
+      "author": "Бархатный Бо",
+      "authorEn": "Velvet Bo",
+      "handle": "@bo_velvet",
+      "time": "5 ч",
+      "timeEn": "5h",
+      "avatar": "#5a0014",
+      "initials": "ББ",
+      "tag": "collection",
+      "text": "Золотой стиль вблизи — это не просто блеск, у него отдельные искры при клике. Копил на него неделю, ни секунды не жалею.",
+      "textEn": "The gold style up close is not just shine — it has separate sparks on click. Saved a week for it, not a second of regret.",
+      "candy": "star",
+      "mediaTitle": "Звезда",
+      "mediaTitleEn": "Star",
+      "mediaText": "Стиль Gold · искры",
+      "mediaTextEn": "Gold style · sparks",
+      "likes": 58,
+      "replies": 6
+    },
+    {
+      "id": "studio-diary",
+      "author": "Дневник студии",
+      "authorEn": "Studio diary",
+      "handle": "@studio_notes",
+      "time": "8 ч",
+      "timeEn": "8h",
+      "avatar": "#034c3c",
+      "initials": "ДС",
+      "tag": "studio",
+      "text": "Записали новый сезон: больше духовых, тише смех в комбо и отдельная тема для гастролей маскота. Скоро дадим послушать в настройках.",
+      "textEn": "Recorded a new season: more brass, quieter combo laughter and a separate theme for mascot tours. A preview is coming to settings.",
+      "likes": 41,
+      "replies": 9
+    }
+  ]
+}

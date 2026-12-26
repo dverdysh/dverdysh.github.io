@@ -1,0 +1,29 @@
+{
+  "id": "/igra/",
+  "name": "Сладкое шоу — Lollipop lollipops",
+  "short_name": "Сладкое шоу",
+  "description": "Винтажный кликер про леденцы: сцена, гастроли, рейтинги.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#041414",
+  "theme_color": "#0b5f5f",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./assets/apple-touch-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

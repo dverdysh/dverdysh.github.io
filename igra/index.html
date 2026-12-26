@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta name="author" content="Dmitry Verdysh">
+  <meta name="copyright" content="© 2026 Dmitry Verdysh (D. VERDYSH). All rights reserved. Original game: https://d-verdysh.itch.io/sugarfall-sweet-show">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0b5f5f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="Сладкое шоу — винтажный кликер про леденцы.">
+  <title>Сладкое шоу — Lollipop lollipops</title>
+  <link rel="canonical" href="https://dverdysh.github.io/sladkoe-shou.html">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="application-name" content="Сладкое шоу">
+  <meta name="apple-mobile-web-app-title" content="Сладкое шоу">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="assets/fonts/playfair.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+<linearGradient id="show-a" x2="0" y2="100%"><stop stop-color="#fffead"/><stop offset=".55" stop-color="#ffd24e"/><stop offset="1" stop-color="#db731c"/></linearGradient>
+<linearGradient id="show-b" x2="0" y2="100%"><stop stop-color="#ff8e8b"/><stop offset=".5" stop-color="#f02f51"/><stop offset="1" stop-color="#8c093e"/></linearGradient>
+<linearGradient id="show-c" x2=".4" y2="1"><stop stop-color="#acfdec"/><stop offset="1" stop-color="#1ea090"/></linearGradient>
+<g id="show-coin"><circle cx="24" cy="24" r="21" fill="url(#show-a)"/><circle cx="24" cy="24" r="15" stroke="#ca6615"/><path d="M24 10 28 20 37 24 28 28 24 38 20 28 11 24 20 20Z" fill="#ae4d19" stroke="#ffe77b" stroke-width="1"/></g>
+<g id="show-scene"><path fill="url(#show-a)" d="M19 29 12 45 16 46 24 30Z"/><circle cx="27" cy="18" r="16" fill="url(#show-b)"/><path d="M28 19C23 11 15 23 25 26S42 12 29 7Q20 4 15 12" stroke="#fff3b6" stroke-width="4"/><path fill="url(#show-c)" d="M19 33 9 26 6 35 17 35 23 44 29 36Z"/></g>
+<g id="show-shop"><rect x="6" y="14" width="36" height="28" fill="url(#show-a)" rx="3"/><path fill="#7d243a" d="M12 42V26H22V42M28 26H37V35H28Z"/><path fill="url(#show-b)" d="M9 5H39L46 16Q43 27 35 19Q30 25 24 19Q19 25 13 19Q4 26 2 16Z"/><path stroke="none" fill="#fff5c2" d="M16 6H22L20 18Q17 22 13 18ZM27 6H33L36 18Q33 22 29 18Z"/></g>
+<g id="show-book" transform="rotate(-9 24 24)"><rect x="7" y="5" width="34" height="39" fill="#fff0ad" rx="5"/><rect x="7" y="3" width="34" height="36" fill="url(#show-c)" rx="4"/><path d="M14 4V38M5 12H11M5 28H11"/><path d="M27 9 30 16 38 17 32 23 34 31 27 27 20 31 22 23 16 17 24 16Z" fill="url(#show-a)" stroke-width="1.6"/></g>
+<g id="show-ticket" transform="rotate(-19 24 24)"><path d="M3 10H45V18Q36 24 45 30V38H3V30Q12 24 3 18Z" fill="url(#show-a)"/><path fill="url(#show-b)" d="M22 14 25 21 32 22 27 27 28 34 22 30 16 34 17 27 12 22 19 21Z" stroke-width="1.4"/><path d="M36 12V36" stroke-dasharray="2 4"/></g>
+
+<g id="show-syrup" transform="rotate(13 24 24)"><path d="M17 8H31V16Q41 20 41 30A17 15 0 0 1 7 30Q7 20 17 16Z" fill="#fff6ce"/><path d="M10 26Q15 23 24 26T38 26C44 46 6 46 10 26Z" stroke-width="1" fill="url(#show-b)"/><rect x="14" y="3" width="20" height="9" rx="3" fill="url(#show-a)"/><path d="M14 30V33" stroke="white" stroke-width="4"/><path d="M24 23 32 30 24 37 16 30Z" fill="url(#show-a)" stroke-width="1.2"/></g>
+<g id="show-belt"><rect x="2" y="25" width="44" height="17" rx="8" fill="url(#show-c)"/><circle cx="12" cy="34" r="4" fill="url(#show-a)"/><circle cx="36" cy="34" r="4" fill="url(#show-a)"/><circle cx="14" cy="16" r="9" fill="url(#show-b)"/><circle cx="33" cy="14" r="10" fill="url(#show-a)"/></g>
+    <g id="show-magnet" transform="rotate(32 24 24)"><path d="M5 6h12v20a7 7 0 0 0 14 0V6h12v20a19 19 0 0 1-38 0Z" fill="url(#show-b)"/><path d="M5 6h12v11H5ZM31 6h12v11H31Z" fill="url(#show-a)"/></g>
+    <g id="show-combo"><path fill="url(#show-a)" d="M23 2 29 13 42 5 38 19 47 24 36 30 41 44 27 38 20 46 16 35 2 39 8 26 1 16 16 17Z"/><path fill="url(#show-b)" d="M23 34Q4 18 18 16L24 20Q36 9 35 23Z"/></g>
+    <g id="show-gift"><path d="M23 17C-4 13 10 -9 23 17Q38 -7 40 11Q39 17 23 17Z" fill="url(#show-a)"/><rect x="7" y="19" width="34" height="25" rx="4" fill="url(#show-b)"/><rect x="4" y="14" width="40" height="11" rx="3" fill="url(#show-c)"/><path d="M19 14H29V44H19Z" fill="url(#show-a)"/></g>
+    <g id="show-crown"><path fill="url(#show-a)" d="M3 9 16 21 24 4 32 21 45 9 40 36H8Z"/><rect x="7" y="34" width="34" height="8" fill="url(#show-b)" rx="3"/><path fill="url(#show-c)" d="M24 16 30 24 24 32 18 24Z"/></g>
+    <g id="show-letter"><rect x="3" y="9" width="42" height="31" rx="5" fill="url(#show-a)"/><path d="M5 11 24 27 43 11Z" fill="#fff4bc"/><circle cx="24" cy="26" r="7" fill="url(#show-b)"/></g>
+    <g id="show-chat"><path fill="url(#show-b)" d="M10 31Q6 12 23 12H31Q49 12 45 31L40 36 42 45 29 38H18Z"/><path fill="url(#show-c)" d="M3 16Q3 4 18 4H26Q40 4 37 20Q36 30 20 29L8 37 10 27Q3 24 3 16Z"/><path d="M12 14H28M12 20H22"/></g>
+    </defs>
+    <symbol id="curSign" viewBox="0 0 24 24">
+      <circle cx="13.6" cy="8.4" r="7.6"/>
+      <g transform="translate(13.6 8.4) scale(1.056) translate(-12 -10)">
+        <path d="M12 5.6c2.6 0 4.5 1.9 4.5 4.3 0 2.1-1.6 3.7-3.6 3.7-1.6 0-2.8-1-2.8-2.4 0-1.2.9-2.1 2.1-2.1.9 0 1.6.5 1.6 1.3"/>
+      </g>
+      <path d="M10.5 15.6 5.2 22"/>
+    </symbol>
+  </svg>
+  <div class="stage" id="stage" data-screen="menu">
+    <div class="room" aria-hidden="true"></div>
+
+    <section class="screen menu" id="menuScreen" aria-label="Главное меню">
+      <header class="menu-top">
+        <span class="live-pill"><i></i>В эфире</span>
+        <div class="menu-top-right">
+          <div class="star-chip" id="menuStarChip" title="Звёзды гастролей">
+            <span class="star-glyph" aria-hidden="true">★</span><b id="menuStars">0</b>
+          </div>
+          <div class="menu-money" aria-label="Сахарки">
+            <svg class="cur-sign" viewBox="0 0 24 24" aria-hidden="true"><use href="#curSign"></use></svg>
+            <b id="menuMoney">0</b>
+          </div>
+          <button class="icon-btn menu-gear" type="button" data-open="settings" aria-label="Настройки" title="Настройки">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="menu-main">
+        <div class="menu-copy">
+          <p class="menu-kicker">Кондитерская студия №8</p>
+          <p class="menu-brand">Lollipop lollipops</p>
+          <h1 class="menu-title">СЛАДКОЕ<br><span>ШОУ</span></h1>
+          <p class="menu-tagline">Самый вкусный кликер в мире</p>
+
+          <nav class="menu-actions" aria-label="Меню">
+            <button class="btn btn-primary" id="playBtn" type="button">
+              <span>Играть</span>
+              <small>прямой эфир</small>
+            </button>
+            <button class="btn" type="button" data-open="shop">Магазин</button>
+            <button class="btn btn-ghost" type="button" data-open="meta">Афиша<small>квесты · звёзды</small></button>
+          </nav>
+          <div class="menu-dock" role="group" aria-label="Сервис">
+            <button class="menu-mini-btn is-new" type="button" data-open="news">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4a5.6 5.6 0 0 0-5.6 5.6v3.5L4.8 16h14.4l-1.6-3.5V9A5.6 5.6 0 0 0 12 3.4Z"/><path d="M9.8 18.8a2.4 2.4 0 0 0 4.4 0"/></svg>
+              <span class="dock-label">Обновления</span><b class="dock-badge" id="newsBadge">v13.2.10</b>
+            </button>
+            <button class="menu-mini-btn is-news" type="button" data-open="feed">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 5.4h14.8v13.2H4.6z"/><path d="M7.4 9h9.2M7.4 12.2h9.2M7.4 15.4h5.6"/></svg>
+              <span class="dock-label">Лента студии</span>
+            </button>
+            <button class="menu-mini-btn is-mail" type="button" data-open="mail">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.4" width="18" height="13.2" rx="2.4"/><path d="m4.4 7 7.6 5.6L19.6 7"/></svg>
+              <span class="dock-label">Почта</span><b class="dock-badge" id="mailBadge" hidden>0</b>
+            </button>
+            <button class="menu-mini-btn is-ratings" type="button" data-open="ratings">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.6h8v3.8A4 4 0 0 1 12 12.4 4 4 0 0 1 8 8.4Z"/><path d="M8 5.8H5.4v1.4a3 3 0 0 0 3 3M16 5.8h2.6v1.4a3 3 0 0 1-3 3"/><path d="M12 12.4v3.4M9.4 19.6h5.2M10.6 15.8h2.8l.5 3.8H10.1Z"/></svg>
+              <span class="dock-label">Рейтинги</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="menu-hero" aria-hidden="true">
+          <img class="hero-lolli" src="assets/lolli_v2.svg" alt="">
+          <span class="hero-spark s1">✦</span>
+          <span class="hero-spark s2">✦</span>
+          <span class="hero-spark s3">✦</span>
+          <div class="menu-host" id="menuHost">
+            <div class="host-bubble" id="menuHostBubble" role="status">Добро пожаловать в «Сладкое шоу»!</div>
+            <img class="host-art" src="assets/host.svg" alt="">
+          </div>
+        </div>
+      </div>
+
+      <footer class="menu-bottom">
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker-track">
+            <span>Сладкопад • Ловля конфет • Гастроли • Коллекция • Комбо • Двойной сироп • Золотая обёртка • Шоу-билет • Смех и сахар • </span>
+            <span>Сладкопад • Ловля конфет • Гастроли • Коллекция • Комбо • Двойной сироп • Золотая обёртка • Шоу-билет • Смех и сахар • </span>
+          </div>
+        </div>
+        <p class="menu-lifetime">за всё время <b id="menuLifetime">0</b> <svg class="cur-sign" viewBox="0 0 24 24" aria-hidden="true"><use href="#curSign"></use></svg></p>
+        <p class="menu-note">Клик — сахар. Сахар — деньги. Деньги — ещё сахар.</p>
+      </footer>
+    </section>
+
+    <section class="screen game" id="gameScreen" aria-label="Игра" hidden>
+      <header class="hud">
+        <div class="brand">
+          <span class="brand-logo">Lollipop <span>lollipops</span></span>
+          <span class="live-pill small"><i></i>LIVE</span>
+        </div>
+
+        <div class="hud-right">
+          <div class="score" id="score" aria-label="Сахарки">
+            <svg class="cur-sign" viewBox="0 0 24 24" aria-hidden="true"><use href="#curSign"></use></svg>
+            <span class="score-text"><span id="money">0</span></span>
+          </div>
+
+          <nav class="hud-actions" aria-label="Разделы игры">
+            <button id="railToggle" class="rail-toggle" type="button" aria-expanded="false" aria-controls="railControls" aria-label="Быстрые действия"><svg class="show-art" viewBox="0 0 48 48" aria-hidden="true"><use href="#show-scene"/></svg><span>События</span></button>
+            <button type="button" data-open="shop" aria-label="Магазин"><svg class="show-art" viewBox="0 0 48 48" aria-hidden="true"><use href="#show-shop"/></svg><span>Лавка</span></button>
+            <button type="button" id="openAlbum" aria-label="Коллекция"><svg class="show-art" viewBox="0 0 48 48" aria-hidden="true"><use href="#show-book"/></svg><span>Альбом</span></button>
+            <button type="button" data-open="meta"><svg class="show-art" viewBox="0 0 48 48" aria-hidden="true"><use href="#show-ticket"/></svg><span>Афиша</span></button>
+          </nav>
+          <div class="stage-tools">
+            <button class="icon-btn" type="button" data-go="menu" aria-label="В меню" title="В меню">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4v-9Z"/></svg>
+            </button>
+            <button class="icon-btn" id="helpBtn" type="button" aria-label="Подсказка" title="Подсказка">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M9.7 9.4a2.4 2.4 0 1 1 3.8 2c-.8.6-1.5 1.1-1.5 2.1v.4"/><circle cx="12" cy="17.1" r=".9" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Выключить звук" title="Звук">
+              <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3V7l-4 3H4Z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M17.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+              <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3V7l-4 3H4Z"/><path d="m15 9 5 6"/><path d="m20 9-5 6"/></svg>
+            </button>
+            <button class="icon-btn" id="tvBtn" type="button" aria-pressed="true" aria-label="Выключить ТВ-эффекты" title="ТВ-эффекты">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="m8 3 4 4 4-4"/><path d="M8 20v1h8v-1"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="play">
+        <div class="hint" id="hint"><span>✦</span> Кликай по леденцу!</div>
+
+        <div class="lolli-stage">
+          <button class="lolli" id="lolli" type="button" aria-label="Кликнуть по леденцу">
+            <img class="lolli-art" src="assets/lolli_v2.svg" alt="">
+            <span class="festival-crown" id="festivalCrown" hidden aria-hidden="true"><svg viewBox="0 0 48 36"><path d="m5 11 10 8L24 5l9 14 10-8-5 20H10Z"/><path d="M11 36h26"/></svg></span>
+          </button>
+          <div class="combo" id="combo" aria-hidden="true">
+            <span>Комбо</span><b id="comboMult">×1,2</b>
+            <em id="comboTier">Разогрев</em>
+          </div>
+        </div>
+
+        <div class="progress" id="progress">
+          <div class="bar-track">
+            <div class="bar-fill" id="progressFill"></div>
+            <div class="bar-bubbles" aria-hidden="true"></div>
+            <div class="bar-ticks" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="bar-spark" aria-hidden="true">✦</div>
+          </div>
+          <span class="bar-goal-pop" id="progressGoalPop" aria-hidden="true"></span>
+          <div class="progress-meta"><span id="progressLabel">Сладкопад</span><b id="progressText">0 / 48</b></div>
+        </div>
+
+        <div class="stake-prompt" id="stakePrompt" hidden>
+          <div class="stake-copy">
+            <b>Шкала полна. Рискнёте билетом?</b>
+            <span>Билет спишется сразу. Поймаете хотя бы одну конфету — добыча и финал ×2; иначе билет останется потраченным.</span>
+          </div>
+          <div class="stake-actions">
+            <button type="button" class="stake-yes" data-stake="yes">Поставить 1 билет</button>
+            <button type="button" class="stake-no" data-stake="no">Без ставки</button>
+            <span class="stake-available">Всего билетов: <b id="stakeTickets">1</b></span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <span>за клик <b id="clickGain">+1 <svg class="cur-sign" viewBox="0 0 24 24" aria-hidden="true"><use href="#curSign"></use></svg></b></span>
+          <span>доход <b id="autoGain">0 <svg class="cur-sign" viewBox="0 0 24 24" aria-hidden="true"><use href="#curSign"></use></svg>/с</b></span>
+          <span>кликов <b id="clicks">0</b></span>
+          <span>билеты <b id="ticketCount">0</b></span>
+          <span>шоу <b id="showMult">×1</b></span>
+        </div>
+
+        <button type="button" class="upgrade-preview" id="upgradePreview" aria-haspopup="dialog" hidden>
+          <span id="previewArt"></span>
+          <span class="upgrade-copy"><strong id="previewName"></strong><span id="previewEffect"></span></span>
+          <span class="upgrade-price"><span id="previewPrice"></span><span aria-hidden="true">›</span></span>
+        </button>
+        <div class="rail-controls" id="railControls">
+          <aside class="side-rail" id="sideRail" aria-label="Быстрые действия">
+            <button class="rail-btn" id="railTour" type="button" aria-label="Гастроли маскота">
+              <span class="rail-icon" aria-hidden="true"><svg class="show-art" viewBox="0 0 48 48" aria-hidden="true"><use href="#show-belt"/></svg></span>
+              <span class="rail-body"><b>Гастроли</b><small id="railTourText">Свободен</small></span>
+            </button>
+            <button class="rail-btn" id="railPass" type="button" aria-label="Пропуск недели">
+              <span class="rail-icon" aria-hidden="true"><svg class="show-art" viewBox="0 0 48 48" aria-hidden="true"><use href="#show-gift"/></svg></span>
+              <span class="rail-body"><b>Пропуск</b><small id="railPassText">Очки · 0</small></span>
+            </button>
+            <button class="rail-btn" id="railFestival" type="button" data-open="festival" aria-label="Фестиваль Сладкопада">
+              <span class="rail-icon" aria-hidden="true"><svg class="show-art" viewBox="0 0 48 48" aria-hidden="true"><use href="#show-crown"/></svg></span>
+              <span class="rail-body"><b>Фестиваль</b><small id="railFestivalText">Сладкопад</small></span>
+            </button>
+            <button class="rail-btn" id="railMail" type="button" data-open="mail" aria-label="Почта">
+              <span class="rail-icon" aria-hidden="true"><svg class="show-art" viewBox="0 0 48 48" aria-hidden="true"><use href="#show-letter"/></svg></span>
+              <span class="rail-body"><b>Почта</b><small>Письма</small></span>
+              <b class="rail-badge" id="railMailBadge" hidden>0</b>
+            </button>
+            <button class="rail-btn rail-social" id="railSocial" type="button" data-social-open="clans" aria-label="Общение: труппа и друзья">
+              <span class="rail-icon" aria-hidden="true"><svg class="show-art" viewBox="0 0 48 48" aria-hidden="true"><use href="#show-chat"/></svg></span>
+              <span class="rail-body"><b>Общение</b><small>Труппа · друзья</small></span>
+              <b class="rail-badge" id="railSocialBadge" hidden>0</b>
+            </button>
+          </aside>
+          <div class="stage-reminders" id="stageReminders" aria-live="polite" aria-label="Напоминания" hidden></div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span id="footerTip">Кликай по леденцу — получай деньги</span>
+        <span class="season" id="seasonLabel">Сезон 1 · Студия 8</span>
+      </footer>
+    </section>
+
+    <div class="event-badge" id="eventBadge" role="status" aria-live="polite">
+      <span class="event-kicker">Прямой эфир</span>
+      <span class="event-title">СЛАДКОПАД <b id="eventMult">×2</b></span>
+      <span class="event-timer" id="eventTimer">6.0 с</span>
+      <span class="event-catch">конфет: <b id="eventCatch">0</b></span>
+    </div>
+
+    <div class="event-result" id="eventResult" role="status" aria-live="polite"></div>
+
+    <div class="host-cameo" id="hostCameo" aria-hidden="true">
+      <span class="cameo-spark s1">✦</span>
+      <span class="cameo-spark s2">✦</span>
+      <div class="host-bubble" id="cameoBubble"></div>
+      <img class="host-art" src="assets/host.svg" alt="">
+    </div>
+
+    <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+    <div class="rain-layer" id="rainLayer"></div>
+    <button class="event-catch-accessible" id="eventCatchAccessible" type="button" aria-label="Поймать следующую конфету" hidden>Поймать следующую конфету</button>
+    <p class="sr-only" id="eventCatchAnnouncement" role="status" aria-atomic="true"></p>
+    <div class="flash-layer" id="flashLayer" aria-hidden="true"></div>
+
+    <div class="marquee" aria-hidden="true"></div>
+    <div class="tv-channel" aria-hidden="true"><span>CH 08</span><i></i></div>
+    <div class="tv-curve" aria-hidden="true"></div>
+    <div class="tv-aberration" aria-hidden="true"></div>
+    <div class="tv-scanlines" aria-hidden="true"></div>
+    <div class="tv-roll" aria-hidden="true"></div>
+    <div class="tv-grain" aria-hidden="true"></div>
+    <div class="tv-flicker" aria-hidden="true"></div>
+    <div class="tv-vignette" aria-hidden="true"></div>
+    <div class="tv-static" id="tvStatic" aria-hidden="true"></div>
+  </div>
+
+  <div class="overlay" id="shopOverlay" hidden>
+    <div class="sheet shop-sheet" role="dialog" aria-modal="true" aria-labelledby="shopTitle">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">Кондитерская лавка</p>
+          <h2 id="shopTitle">Витрина</h2>
+        </div>
+        <div class="sheet-money"><svg class="cur-sign" viewBox="0 0 24 24" aria-hidden="true"><use href="#curSign"></use></svg><b id="shopMoney">0</b></div>
+        <button class="close-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="shop-tabs" role="tablist" aria-label="Разделы лавки">
+        <button class="shop-tab is-active" type="button" role="tab" aria-selected="true" data-shop-tab="upgrades">Оборудование и стили</button>
+        <button class="shop-tab" type="button" role="tab" aria-selected="false" data-shop-tab="counter">Витрина дня<span class="tab-dot" id="counterDot" hidden></span></button>
+      </div>
+      <div class="shop-panel" data-shop-panel="upgrades">
+        <div class="shop-grid" id="shopGrid"></div>
+        <p class="shop-note">Каждое шоу поднимает цены на 18%. Аппетит — тоже.</p>
+        <h3 class="shop-subtitle">Стили</h3>
+        <div class="skins-grid shop-skins-grid" id="shopSkinsGrid"></div>
+        <p class="shop-note" id="shopSkinsNote">Классика бесплатна. Три базовых и 36 партийных стилей покупаются здесь. Купленные остаются в лавке — нажмите на карточку, чтобы надеть. Шоу-, сезонные, полной серии и недельные стили дают за прогрессию — случайных обычных скинов из игры нет.</p>
+      </div>
+      <div class="shop-panel" data-shop-panel="counter" hidden>
+        <div class="counter-grid" id="counterGrid"></div>
+        <div class="counter-refresh" id="counterRefresh">
+          <button class="btn" type="button" data-refresh="normal" id="counterRefreshNormal">Перемешать витрину</button>
+          <button class="btn btn-ghost" type="button" data-refresh="premium" id="counterRefreshPremium">Премиум: редкая конфета</button>
+        </div>
+        <p class="shop-note" id="counterNote">Три предложения на сегодня. После полуночи афиша сменится.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="metaOverlay" hidden>
+    <div class="sheet meta-sheet" role="dialog" aria-modal="true" aria-labelledby="metaTitle">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">За кулисами</p>
+          <h2 id="metaTitle">Афиша</h2>
+        </div>
+        <div class="sheet-money"><svg class="cur-sign" viewBox="0 0 24 24" aria-hidden="true"><use href="#curSign"></use></svg><b id="metaMoney">0</b></div>
+        <button class="close-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+
+      <div class="meta-tabs" role="tablist" aria-label="Разделы афиши">
+        <button class="meta-tab is-active" type="button" role="tab" aria-selected="true" data-tab="quests">
+          Квесты<span class="tab-dot" id="questDot" hidden></span>
+        </button>
+        <button class="meta-tab" type="button" role="tab" aria-selected="false" data-tab="show">
+          Шоу<span class="tab-dot" id="tourDot" hidden></span>
+        </button>
+        <button class="meta-tab" type="button" role="tab" aria-selected="false" data-tab="collection">Коллекция</button>
+      </div>
+
+      <p class="meta-host-line" id="metaHostLine">Квесты, новое шоу и коллекция — всё для артиста.</p>
+
+      <div class="meta-panel" data-panel="quests">
+        <div class="daily-card" id="dailyCard"></div>
+        <div class="quest-list" id="questList"></div>
+      </div>
+
+      <div class="meta-panel" data-panel="show" hidden>
+        <div class="new-show-card">
+          <div><h3>Новое шоу</h3><p>Звёзды, сезонные награды и следующий сезон — в отдельном экране.</p></div>
+          <button class="btn" type="button" data-open="prestige">Открыть</button>
+        </div>
+        <h3 class="meta-subtitle">Награды артиста</h3>
+        <div class="ach-grid" id="achGrid"></div>
+      </div>
+
+      <div class="meta-panel" data-panel="collection" hidden>
+        <div class="collection-sticky">
+                      <div class="album-header">
+              <strong id="albumStatus"></strong>
+              <button id="albumFilters" type="button" aria-expanded="false" aria-controls="collectionKinds collectionToolbar collectionSummary">Фильтры</button>
+            </div>
+<div class="collection-kinds" id="collectionKinds" role="tablist" aria-label="Что показать в коллекции">
+            <button class="is-active" type="button" role="tab" aria-selected="true" data-collection-kind="all">Всё</button>
+            <button type="button" role="tab" aria-selected="false" data-collection-kind="candies">Конфеты</button>
+            <button type="button" role="tab" aria-selected="false" data-collection-kind="lollipops">Леденцы</button>
+            <button type="button" role="tab" aria-selected="false" data-collection-kind="exclusive">Особые</button>
+            <button type="button" role="tab" aria-selected="false" data-collection-kind="series">Серии</button>
+          </div>
+          <div id="candyTools">
+            <div class="collection-summary" id="collectionSummary"></div>
+            <div class="collection-toolbar" id="collectionToolbar">
+              <label class="collection-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 5 5"/></svg>
+                <input id="collectionSearch" type="search" placeholder="Найти конфету" autocomplete="off" spellcheck="false" aria-label="Поиск конфет">
+              </label>
+              <select id="collectionFilter" class="collection-filter" aria-label="Фильтр конфет">
+                <option value="all">Все</option>
+                <option value="open">Открытые</option>
+                <option value="locked">Закрытые</option>
+                <option value="rare">Редкие</option>
+                <option value="classic">Обычные</option>
+                <option value="fancy">Авторские</option>
+                <option value="exclusive">Только особые</option>
+              </select>
+              <button class="collection-view" id="collectionViewToggle" type="button" aria-pressed="false">По партиям</button>
+            </div>
+            <div class="collection-batch-tabs" id="collectionBatchTabs" role="tablist" aria-label="Партии конфет" hidden></div>
+          </div>
+        </div>
+        <div id="candySection">
+          <div class="collection-grid" id="collectionGrid"></div>
+        </div>
+        <div id="skinSection">
+          <h3 class="meta-subtitle">Собранные стили леденца</h3>
+          <div class="skins-grid" id="skinsGrid"></div>
+          <p class="collection-skins-note" id="collectionSkinsNote">Классика бесплатна, базовые и партийные стили покупаются в лавке. Шоу-, сезонные, полной серии и недельные стили выдаются за прогрессию. Случайных обычных скинов из игрового процесса нет.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay detail-overlay" id="detailOverlay" hidden>
+    <div class="sheet detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <header class="sheet-head detail-head">
+        <div>
+          <p class="sheet-kicker" id="detailKicker">Паспорт конфеты</p>
+          <h2 id="detailTitle">Сладкий экспонат</h2>
+        </div>
+        <button class="close-btn" type="button" data-detail-close aria-label="Закрыть">×</button>
+      </header>
+      <div id="detailBodyMount"><div class="detail-body" id="detailBody"></div></div>
+    </div>
+  </div>
+
+  <div class="overlay detail-overlay share-overlay" id="shareOverlay" hidden>
+    <div class="sheet share-sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <header class="sheet-head detail-head">
+        <div>
+          <p class="sheet-kicker">Афиша сезона</p>
+          <h2 id="shareTitle">Карточка артиста</h2>
+        </div>
+        <button class="close-btn" type="button" data-share-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="share-preview"><img id="shareImage" alt="Карточка артиста «Сладкого шоу»"></div>
+      <div class="share-season-nav">
+        <button class="share-season-step" id="sharePrevSeason" type="button" aria-label="Предыдущий сезон">‹</button>
+        <span class="share-season-label" id="shareSeasonLabel" aria-live="polite">Сезон 1</span>
+        <button class="share-season-step" id="shareNextSeason" type="button" aria-label="Следующий сезон">›</button>
+      </div>
+      <div class="share-actions">
+        <button class="btn btn-primary" id="shareSend" type="button">Поделиться</button>
+        <button class="btn" id="shareDownload" type="button">Скачать JPG</button>
+        <button class="btn" id="shareCopy" type="button">Скопировать текст</button>
+        <button class="btn" id="shareCopyLink" type="button">Скопировать ссылку</button>
+      </div>
+      <p class="share-note">На обложке — сезонный эксклюзив и выбранный аватар; ниже — статистика артиста. Сохранение и коллекция не передаются, а декоративный номер не является серверной гарантией. Стрелки позволяют выбрать любой пройденный сезон.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="settingsOverlay" hidden>
+    <div class="sheet settings-sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">Пульт</p>
+          <h2 id="setTitle">Настройки</h2>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+
+      <div class="setting-row">
+        <div><h3 id="soundSettingTitle">Звук</h3><p>Музыка, клики, овации</p></div>
+        <button class="switch" id="soundSwitch" type="button" role="switch" aria-checked="true" aria-labelledby="soundSettingTitle"><span></span></button>
+      </div>
+      <div class="setting-row">
+        <div><h3 id="tvSettingTitle">ТВ-эффекты</h3><p>Сканлайны, зерно, помехи, мерцание</p></div>
+        <button class="switch" id="tvSwitch" type="button" role="switch" aria-checked="true" aria-labelledby="tvSettingTitle"><span></span></button>
+      </div>
+      <div class="setting-row">
+        <div><h3 id="hostSettingTitle">Ведущий</h3><p>Выходы маскота и его реплики</p></div>
+        <button class="switch" id="hostSwitch" type="button" role="switch" aria-checked="true" aria-labelledby="hostSettingTitle"><span></span></button>
+      </div>
+      <div class="setting-row">
+        <div><h3 id="mobileSettingTitle">Мобильный режим</h3><p>Узкая вёрстка и крупный ведущий даже на компьютере</p></div>
+        <button class="switch" id="mobileSwitch" type="button" role="switch" aria-checked="false" aria-labelledby="mobileSettingTitle"><span></span></button>
+      </div>
+      <div class="setting-row setting-row-lang">
+        <div><h3>Язык</h3><p>Авто — по языку браузера. Переключение сразу, без перезагрузки.</p></div>
+        <div class="lang-switch" role="group" aria-label="Язык интерфейса">
+          <button type="button" data-lang="auto">Авто</button>
+          <button type="button" data-lang="ru">Рус</button>
+          <button type="button" data-lang="en">Eng</button>
+        </div>
+      </div>
+      <div class="setting-row" id="notificationRow">
+        <div><h3 id="notificationSettingTitle">Уведомления</h3><p id="notificationSettingText">Сообщения труппы, личные сообщения и реакции — в браузере.</p></div>
+        <button class="btn" id="notificationBtn" type="button">Включить</button>
+      </div>
+      <p class="sync-state" id="notificationStatus" role="status" hidden></p>
+
+      <div class="setting-row" id="installRow" hidden>
+        <div><h3>Приложение</h3><p>Ярлык игры на рабочем столе — запуск без адресной строки</p></div>
+        <button class="btn" id="installBtn" type="button">Установить</button>
+      </div>
+
+      <p class="sync-state is-warn" id="localSaveStatus" role="status" hidden></p>
+      <p class="credits">Музыка и звуки — Mixkit Free License и Kevin MacLeod (CC BY 4.0). Игра работает офлайн и сохраняет прогресс.</p>
+      <details class="credits-note">
+        <summary>Музыка и авторы</summary>
+        <p>Hot Swing, Sidewalk Shade, George Street Shuffle, Fig Leaf Rag, Opportunity Walks, Shades of Spring, Airport Lounge, Bossa Antigua, Bass Walker — Kevin MacLeod (incompetech.com). Лицензия <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Треки зациклены, громкость выровнена. Для коротких сигналов использованы фрагменты записей с плавным затуханием.</p>
+        <p>Звуковые эффекты, смех и вздохи — Mixkit, Sound Effects Free License.</p>
+      </details>
+      <button class="btn btn-primary wide" type="button" data-close>Готово</button>
+    </div>
+  </div>
+
+  <div class="tour-guide" id="tourGuide" hidden>
+    <img class="tour-guide-host" src="assets/host.svg" alt="">
+    <div class="tour-guide-card" role="dialog" aria-live="polite" aria-labelledby="tourGuideTitle">
+      <span class="tour-guide-step" id="tourGuideStep">1 / 5</span>
+      <h3 id="tourGuideTitle">Добро пожаловать</h3>
+      <p id="tourGuideText"></p>
+      <div class="tour-guide-actions">
+        <button class="btn" type="button" id="tourGuideNext">Дальше</button>
+        <button class="tour-guide-skip" type="button" id="tourGuideSkip">Пропустить знакомство</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="newsOverlay" hidden>
+    <div class="sheet news-sheet" role="dialog" aria-modal="true" aria-labelledby="newsTitle">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">Афиша обновлений</p>
+          <h2 id="newsTitle">Обновления</h2>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="news-tabs" id="newsTabs" role="tablist" aria-label="Что нового">
+        <button class="news-tab is-active" type="button" role="tab" aria-selected="true" data-news-tab="versions">Версии</button>
+        <button class="news-tab" type="button" role="tab" aria-selected="false" data-news-tab="planned">Планируется</button>
+        <button class="news-tab" type="button" role="tab" aria-selected="false" data-news-tab="calendar">Календарь</button>
+      </div>
+      <div class="news-panel" data-news-panel="versions">
+        <div class="news-versions" id="newsVersions"></div>
+      </div>
+      <div class="news-panel" data-news-panel="planned" hidden>
+        <div class="news-versions" id="newsPlanned"></div>
+      </div>
+      <div class="news-panel" data-news-panel="calendar" hidden>
+        <div class="news-calendar" id="newsCalendar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="mailOverlay" hidden>
+    <div class="sheet mail-sheet" role="dialog" aria-modal="true" aria-labelledby="mailTitle">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">Почтовая контора</p>
+          <h2 id="mailTitle">Почта</h2>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="mail-list" id="mailList"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="passOverlay" hidden>
+    <div class="sheet pass-sheet" role="dialog" aria-modal="true" aria-labelledby="passTitle">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">Неделя студии</p>
+          <h2 id="passTitle">Пропуск</h2>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="pass-card" id="passCard"></div>
+      <section class="pass-next" aria-labelledby="passNextTitle">
+        <h3 class="meta-subtitle" id="passNextTitle">Ближайшая награда</h3>
+        <div id="passNextReward" tabindex="-1"></div>
+      </section>
+      <h3 class="meta-subtitle">Цели недели</h3>
+      <div class="pass-goals" id="passGoals"></div>
+      <h3 class="meta-subtitle">Спокойный путь к титулу</h3>
+      <p class="pass-alt-note">Две дополнительные цели без закупок. Вместе они дают 160 очков — достаточно для титула недели.</p>
+      <div class="pass-goals pass-alt-goals" id="passAlternate"></div>
+      <h3 class="meta-subtitle">Остальные награды</h3>
+      <div class="pass-tiers" id="passTiers"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="prestigeOverlay" hidden>
+    <div class="sheet prestige-sheet" role="dialog" aria-modal="true" aria-labelledby="prestigeTitle">
+      <header class="sheet-head">
+        <div><p class="sheet-kicker">Новый сезон</p><h2 id="prestigeTitle">Новое шоу</h2></div>
+        <button class="close-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="tour-card" id="tourCard"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="tourOverlay" hidden>
+    <div class="sheet tour-sheet" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">За кулисами</p>
+          <h2 id="tourTitle">Гастроли маскота</h2>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="mascot-tour-card" id="mascotTourCard"></div>
+      <p class="meta-host-line">Маскот ездит сам: выберите длительность, закройте игру — таймер идёт по реальному времени.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="feedOverlay" hidden>
+    <div class="sheet feed-sheet" role="dialog" aria-modal="true" aria-labelledby="feedTitle">
+      <header class="sheet-head">
+        <div>
+          <h2 id="feedTitle">Лента студии</h2>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="feed-filters" id="feedFilters"></div>
+      <div class="news-social" id="newsSocial"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="installOverlay" hidden>
+    <div class="sheet install-sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">Приложение</p>
+          <h2 id="installTitle">Ярлык игры на рабочем столе</h2>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="install-body">
+        <p class="install-lead" id="installLead">Игра ставится как приложение прямо из браузера — без магазинов приложений и без загрузки файлов.</p>
+        <ol class="install-steps" id="installSteps"></ol>
+        <div class="install-note" id="installNote"></div>
+        <div class="install-actions">
+          <button class="btn btn-primary" id="installActionBtn" type="button">Установить</button>
+          <button class="btn btn-ghost" type="button" data-close>Позже</button>
+        </div>
+        <details class="install-transfer" id="installTransfer">
+          <summary>Перенести локальное сохранение</summary>
+          <p>Скачайте сохранение на старом адресе и откройте его в новой игре. Аккаунт, письма и сертификаты остаются в облаке.</p>
+          <div class="install-actions">
+            <button class="btn btn-ghost" type="button" id="exportInstallSave">Скачать сохранение</button>
+            <button class="btn btn-ghost" type="button" id="importInstallSave">Загрузить сохранение</button>
+            <input type="file" id="installSaveFile" accept=".json,application/json" hidden>
+          </div>
+          <p id="installTransferStatus" role="status" hidden></p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="profileOverlay" hidden>
+    <div class="sheet profile-sheet" role="dialog" aria-modal="true" aria-labelledby="playerProfileTitle">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">Артист студии</p>
+          <h2 id="playerProfileTitle">Профиль</h2>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="player-profile" id="playerProfileBody"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="socialOverlay" hidden>
+    <section class="sheet social-sheet" role="dialog" aria-modal="true" aria-labelledby="socialTitle">
+      <header class="sheet-head">
+        <div><p class="sheet-kicker">Клуб студии</p><h2 id="socialTitle">Общение</h2></div>
+        <div class="social-head-actions"><button class="social-notification-button" id="socialNotificationButton" type="button" aria-label="Уведомления" aria-expanded="false" aria-controls="socialNotifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></svg><span id="socialNotificationBadge" aria-hidden="true" hidden>0</span></button><button class="close-btn" type="button" data-close aria-label="Закрыть">×</button></div>
+      </header>
+      <div class="social-panel">
+        <nav class="social-nav" aria-label="Общение">
+          <button type="button" data-social-open="clans" aria-current="page">Труппа</button>
+          <button type="button" data-social-open="chat">Чат</button>
+          <button type="button" data-social-open="friends">Друзья</button>
+          <button type="button" data-social-open="dm">Диалоги</button>
+          <button type="button" data-social-open="trade">Обмен</button>
+        </nav>
+        <section class="social-notifications" id="socialNotifications" aria-label="Уведомления" hidden></section>
+      </div>
+      <h3 id="socialSectionTitle">Труппа</h3>
+      <p id="socialStatus" class="social-status" role="status" hidden></p>
+      <div id="socialProfileMount"></div>
+      <div id="socialClanMount"></div>
+      <div id="socialDm" hidden></div>
+      <div id="socialTrade" hidden></div>
+    </section>
+  </div>
+
+  <div class="overlay" id="clanChatOverlay" hidden>
+    <section class="sheet clan-chat-sheet" role="dialog" aria-modal="true" aria-labelledby="clanChatTitle">
+      <header class="sheet-head">
+        <div><p class="sheet-kicker" id="clanChatKicker"></p><h2 id="clanChatTitle"></h2></div>
+        <button class="close-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <nav class="social-nav" aria-label="Общение">
+        <button class="clan-chat-back" type="button" data-social-open="clans">Труппа</button>
+        <button type="button" data-social-open="chat" aria-current="page">Чат</button>
+        <button type="button" data-social-open="friends">Друзья</button>
+        <button type="button" data-social-open="dm">Диалоги</button>
+        <button type="button" data-social-open="trade">Обмен</button>
+      </nav>
+      <div id="clanChatState" class="clan-chat-state" hidden></div>
+      <div id="clanChatPin" class="clan-chat-pin" hidden></div>
+      <p id="clanChatPresence" class="chat-presence" role="status"></p>
+      <div id="clanChatMessages" class="clan-chat-messages" aria-live="off"></div>
+      <p id="clanChatStatus" class="clan-chat-status" role="status"></p>
+      <p id="clanChatSync" class="clan-chat-sync"></p>
+      <p id="clanChatAnnouncement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="clanChatPhrases" class="clan-chat-phrases"></div>
+      <form id="clanChatForm" class="clan-chat-form">
+        <label for="clanChatInput" id="clanChatInputLabel"></label>
+        <textarea id="clanChatInput" rows="2" aria-describedby="clanChatCount"></textarea>
+        <div class="clan-chat-form-actions"><span id="clanChatCount"></span><button class="btn btn-primary" type="submit" id="clanChatSend"></button></div>
+      </form>
+      <div id="clanChatAdmin" class="clan-chat-admin" hidden></div>
+    </section>
+  </div>
+
+  <div class="overlay" id="ratingsOverlay" hidden>
+    <div class="sheet ratings-sheet" role="dialog" aria-modal="true" aria-labelledby="ratingsTitle">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">Зал славы</p>
+          <h2 id="ratingsTitle">Рейтинги</h2>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div id="ratingsProfileMount"><div class="profile-card" id="profileCard"></div></div>
+      <div class="ratings-tabs" role="tablist" aria-label="Рейтинги">
+        <button class="ratings-tab is-active" type="button" role="tab" aria-selected="true" data-rating-tab="all">За всё время</button>
+        <button class="ratings-tab" type="button" role="tab" aria-selected="false" data-rating-tab="week">Неделя</button>
+        <button class="ratings-tab" type="button" role="tab" aria-selected="false" data-rating-tab="friends">Друзья</button>
+        <button class="ratings-tab" type="button" role="tab" aria-selected="false" data-rating-tab="clans">Труппы</button>
+      </div>
+      <div id="ratingsListMount"><div class="ratings-list" id="ratingsList"></div></div>
+      <p class="ratings-note" id="ratingsNote">Открытый живой рейтинг. Друзья, кланы и чужие профили доступны после входа.</p>
+    </div>
+  </div>
+
+
+
+  <div class="overlay" id="festivalOverlay" hidden>
+    <section class="sheet festival-sheet" role="dialog" aria-modal="true" aria-labelledby="festivalTitle">
+      <header class="sheet-head">
+        <div>
+          <p class="sheet-kicker">Большое недельное шоу</p>
+          <h2 id="festivalTitle">Фестиваль Сладкопада</h2>
+        </div>
+        <button class="close-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <p class="sr-only" id="festivalStatus" role="status" aria-live="polite"></p>
+      <p class="festival-error" id="festivalError" hidden></p>
+      <div id="festivalPlay" hidden>
+        <div class="festival-hud">
+          <span><small>Время</small><b id="festivalHudTime">1:30</b></span>
+          <span><small>Счёт</small><b id="festivalHudScore">0</b></span>
+          <span><small>Поймано</small><b id="festivalHudCatches">0</b></span>
+        </div>
+        <div class="festival-rarity-legend" id="festivalRarityLegend" aria-label="Ценность конфет"></div>
+        <div class="festival-playfield" id="festivalPlayfield" role="group" tabindex="0" aria-label="Поймайте конфеты в одной из четырёх дорожек" aria-describedby="festivalPlayHelp festivalCue">
+          <div class="festival-lanes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="festival-catchline" aria-hidden="true"><span>Зона ловли</span></div>
+          <div id="festivalCandies" aria-hidden="true"></div>
+        </div>
+        <p class="festival-cue" id="festivalCue">Следите за дорожками</p>
+        <div class="festival-play-actions"><span id="festivalPlayHelp">Ловите касанием, мышью или клавишами 1–4</span><span class="festival-catch-feedback" id="festivalCatchFeedback" role="status" aria-live="polite"></span><button class="btn btn-ghost" type="button" data-festival-finish>Завершить раньше</button></div>
+      </div>
+      <div id="festivalLobby">
+        <div id="festivalHero" class="festival-hero"></div>
+        <div id="festivalResult"></div>
+        <section class="festival-board" aria-labelledby="festivalBoardTitle">
+          <div class="festival-section-head"><h3 id="festivalBoardTitle">Зачёт фестиваля</h3><button class="btn btn-ghost" type="button" data-festival-refresh data-festival-focus="board-refresh">Обновить</button></div>
+          <div class="feed-filters" id="festivalBoardScope" role="group" aria-label="Кого показать в зачёте">
+            <button class="feed-filter is-active" type="button" data-festival-board-scope="all" data-festival-focus="board-all" aria-pressed="true">Все артисты</button>
+            <button class="feed-filter" type="button" data-festival-board-scope="friends" data-festival-focus="board-friends" aria-pressed="false">Друзья</button>
+          </div>
+          <div id="festivalBoardList" class="festival-board-list"></div>
+          <p class="festival-personal-rank" id="festivalPersonalRank" hidden></p>
+        </section>
+        <section class="festival-rewards" aria-labelledby="festivalRewardsTitle">
+          <div class="festival-section-head"><div><p class="sheet-kicker">Коллекция артиста</p><h3 id="festivalRewardsTitle">Сахарные короны</h3></div><span id="festivalCrownCount">0</span></div>
+          <div id="festivalRewardList" class="festival-reward-list"></div>
+        </section>
+        <section class="festival-rewards festival-history" aria-labelledby="festivalHistoryTitle">
+          <div class="festival-section-head"><div><p class="sheet-kicker">Завершённые эфиры</p><h3 id="festivalHistoryTitle">Незабранные короны</h3></div><button class="btn btn-ghost" type="button" data-festival-refresh data-festival-focus="refresh">Обновить</button></div>
+          <div id="festivalHistoryList" class="festival-reward-list"></div>
+        </section>
+        <p class="festival-note">Фестиваль не меняет деньги, коллекцию, билеты и улучшения. Счёт и награды подтверждает сервер; неделя и попытки считаются по UTC.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="award-toasts" id="awardToasts" aria-live="polite"></div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <dialog id="saveConflict" aria-labelledby="saveConflictTitle" aria-describedby="saveConflictText">
+    <h2 id="saveConflictTitle"></h2>
+    <p id="saveConflictText"></p>
+    <button id="resumeSave" class="btn" type="button" autofocus></button>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="vendor/supabase.js"></script>
+  <script>
+    // An itch edge may cache a missing file while the new build is unpacking.
+    function retryGameScript() {
+      const toast = document.getElementById('toast');
+      const english = navigator.language.startsWith('en');
+      toast.textContent = english ? 'Loading the game again…' : 'Повторная загрузка игры…';
+      toast.classList.add('show');
+      const retry = document.createElement('script');
+      retry.src = 'game.js?retry=' + Date.now();
+      retry.onload = () => toast.classList.remove('show');
+      retry.onerror = () => {
+        toast.textContent = english ? 'Could not load the game. ' : 'Не удалось загрузить игру. ';
+        const button = document.createElement('button');
+        button.className = 'btn';
+        button.textContent = english ? 'Try again' : 'Повторить';
+        button.onclick = () => location.reload();
+        toast.style.pointerEvents = 'auto';
+        toast.append(button);
+      };
+      setTimeout(() => document.body.append(retry), 800);
+    }
+  </script>
+  <script src="game.js?v=13.2.10" onerror="retryGameScript()"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      const updateToast = document.getElementById('toast');
+      const english = document.documentElement.lang.startsWith('en');
+      let updateReady = false;
+      let reloading = false;
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      let updateTimer = 0;
+      const say = (text, duration = 5000) => {
+        updateToast.textContent = text;
+        updateToast.classList.add('show');
+        clearTimeout(say.timer);
+        say.timer = setTimeout(() => updateToast.classList.remove('show'), duration);
+      };
+      const clearUpdateTimer = () => {
+        clearTimeout(updateTimer);
+        updateTimer = 0;
+      };
+      const applyUpdate = async () => {
+        clearUpdateTimer();
+        if (reloading || !updateReady) return;
+        if (document.hidden || !document.hasFocus()) {
+          updateTimer = setTimeout(applyUpdate, 1500);
+          return;
+        }
+        if (!window.lollipopUpdateIdle?.()) {
+          updateTimer = setTimeout(applyUpdate, 1000);
+          return;
+        }
+        reloading = true;
+        say(english ? 'Saving your progress and opening the new version…' : 'Сохраняем прогресс и открываем новую версию…', 30000);
+        try {
+          const result = await Promise.race([
+            window.lollipopPrepareUpdate?.(),
+            new Promise((resolve) => setTimeout(() => resolve({ safe: true }), 4000))
+          ]);
+          if (result?.safe === false) {
+            reloading = false;
+            say(english ? 'Progress cannot be saved yet. The update will wait.' : 'Прогресс пока не сохраняется. Обновление подождёт.', 8000);
+            updateTimer = setTimeout(applyUpdate, 15000);
+            return;
+          }
+          location.reload();
+        } catch {
+          reloading = false;
+          updateTimer = setTimeout(applyUpdate, 15000);
+        }
+      };
+      const queueUpdate = (delay = 1500) => {
+        clearUpdateTimer();
+        updateTimer = setTimeout(applyUpdate, delay);
+      };
+      const markUpdateReady = () => {
+        // First installation also fires controllerchange. The current page
+        // already has this version, and itch uses a fresh URL for each build.
+        if (!hadController || location.hostname.endsWith('.itch.zone') || updateReady) return;
+        updateReady = true;
+        say(english ? 'A new version is ready. The game will refresh itself shortly.' : 'Новая версия готова. Игра скоро обновится сама.');
+        queueUpdate();
+      };
+      window.addEventListener('load', async () => {
+        try {
+          const registration = await navigator.serviceWorker.register('sw.js');
+          navigator.serviceWorker.addEventListener('controllerchange', markUpdateReady);
+          await registration.update().catch(() => {});
+        } catch {}
+        const checkForUpdate = () => {
+          if (!reloading && navigator.onLine) navigator.serviceWorker.getRegistration()
+            .then((registration) => registration?.update().catch(() => {}))
+            .catch(() => {});
+        };
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            checkForUpdate();
+            if (updateReady) queueUpdate(800);
+          }
+        });
+        window.addEventListener('focus', () => {
+          checkForUpdate();
+          if (updateReady) queueUpdate(800);
+        });
+        window.addEventListener('online', checkForUpdate);
+        setInterval(checkForUpdate, 5 * 60 * 1000);
+      });
+    }
+  </script>
+</body>
+</html>
