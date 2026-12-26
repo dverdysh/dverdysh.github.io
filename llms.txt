@@ -18,7 +18,8 @@ Games catalogue: https://dverdysh.github.io/igry.html
 ## Contacts
 - Email: verdyshd@gmail.com
 - Telegram, direct messages: https://t.me/dvizh_verdysh?direct
-- Telegram channel with news: https://t.me/dvizh_verdysh
+- Telegram channel with news, in Russian: https://t.me/dvizh_verdysh
+- News feeds (RSS): https://dverdysh.github.io/feed-en.xml , feed-ru.xml , feed-zh.xml
 - GitHub: https://github.com/dverdysh
 - itch.io: https://d-verdysh.itch.io/
 

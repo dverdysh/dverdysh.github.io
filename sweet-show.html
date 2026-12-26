@@ -1032,6 +1032,8 @@ html[data-alt=z]:not([data-v=b]){
 .nw .ner{margin:0;padding:14px 20px;border-top:1px solid var(--ln);font-size:14px;line-height:1.45;color:#a9acb6}
 .nw .nall{display:block;padding:15px 20px;border-top:1px solid var(--ln);font:500 13px/1.4 var(--mono);color:#ff7a7e;text-decoration:none}.nw .nall:hover{color:#fff}
 .nw :is(.go,.nall,.nl a,.nl button,.nx):focus-visible{outline:2px solid #ecedf1;outline-offset:-2px}
+/* 26.12 окно открыто из «Игр»: лежит в body поверх каталога, пилюля не нужна */
+& body>.nw.nad{--ln:rgba(220,226,240,.14);opacity:1!important;z-index:70}.nw.nad .news{pointer-events:auto}.nw.nad .nw-pill,.nw.nad .nw-peek{display:none!important}
 
 }
 /* trio:igry */
@@ -1600,7 +1602,7 @@ html[data-alt=m]:not([data-v=b]){
 
 }
 
-</style><link rel="alternate" type="text/plain" href="llms.txt" title="Site as plain text"><link rel="alternate" hreflang="x-default" href="https://dverdysh.github.io/sladkoe-shou.html"><link rel="alternate" hreflang="ru" href="https://dverdysh.github.io/sladkoe-shou-ru.html"><link rel="alternate" hreflang="en" href="https://dverdysh.github.io/sweet-show.html"><link rel="alternate" hreflang="zh-Hans" href="https://dverdysh.github.io/sweet-show-zh.html"><script>window.DVLP="en";if(!location.hash)history.replaceState(null,"",location.pathname+location.search+"#igry/sladkoe");if(/^#igry/.test(location.hash)){document.documentElement.classList.remove("intro","splash");document.documentElement.classList.add("pryamo")}</script><!--dvst--><script>(function(){var m=/[?&]alt=([a-dmoxyz])\b/.exec(location.search),v=m?m[1]:"z";if(v!=="o")document.documentElement.dataset.alt=v})()</script><style>
+</style><link rel="alternate" type="text/plain" href="llms.txt" title="Site as plain text"><link rel="alternate" type="application/rss+xml" title="D. VERDYSH: game news" href="feed-en.xml"><link rel="alternate" hreflang="x-default" href="https://dverdysh.github.io/sladkoe-shou.html"><link rel="alternate" hreflang="ru" href="https://dverdysh.github.io/sladkoe-shou-ru.html"><link rel="alternate" hreflang="en" href="https://dverdysh.github.io/sweet-show.html"><link rel="alternate" hreflang="zh-Hans" href="https://dverdysh.github.io/sweet-show-zh.html"><script>window.DVLP="en";if(!location.hash)history.replaceState(null,"",location.pathname+location.search+"#igry/sladkoe");if(/^#igry/.test(location.hash)){document.documentElement.classList.remove("intro","splash");document.documentElement.classList.add("pryamo")}</script><!--dvst--><script>(function(){var m=/[?&]alt=([a-dmoxyz])\b/.exec(location.search),v=m?m[1]:"z";if(v!=="o")document.documentElement.dataset.alt=v})()</script><style>
 .wrap{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:96px 16px 40px;overflow:hidden;text-align:center}
 .wrap .navw{position:absolute;left:0;right:0;top:0;z-index:6;text-align:left}
 .scene{--E:min(34vmin,260px,28vh);width:var(--E);height:var(--E);perspective:1800px;position:relative;margin:calc(var(--E)*.22) 0 calc(var(--E)*.38)}
@@ -2129,33 +2131,35 @@ html.intro .sqhint{opacity:0}
 </script>
 <script>
 (function(){var nb=document.getElementById('newsb');if(!nb)return;var D=document,H=D.documentElement,posts=[],got=0,t0=0;
- /* окно «Что нового»: посты канала ДВИЖ (воркер dv-form, GET /news) + обновления игр сайта одной лентой, новое сверху.
+ /* окно «Что нового»: новости сайта на трёх языках лежат прямо в странице (logo-dv/novosti/novosti.json), поэтому видны и там,
+    где закрыты Telegram и workers.dev (Китай, замер dostup.py 26.12). На русском к ним добавляются посты канала ДВИЖ (воркер dv-form, GET /news).
     Счётчик и подсказка — только про непрочитанное (localStorage dv-news-seen = дата последнего увиденного). */
  var TX={ru:{up:'Версия 13.2.10. Новый вид сцены, лавки, альбома и фестиваля, живые звуки.',go:'Открыть игру',more:'Читать в канале',nw:'новое',all:'Все новости в Telegram-канале ДВИЖ',err:'Лента канала сейчас не загрузилась. Свежие посты есть в самом канале.'},
-  en:{up:'Version 13.2.10. New look for the stage, shop, album and festival, real instruments.',go:'Open the game',more:'Read in the channel',nw:'new',all:'All news in the ДВИЖ Telegram channel',err:'The channel feed did not load. The latest posts are in the channel itself.'},
-  zh:{up:'13.2.10 版本：舞台、商店、图鉴和糖果节换上新外观，音效改为真实乐器。',go:'打开游戏',more:'在频道中阅读',nw:'新',all:'全部动态见 Telegram 频道 ДВИЖ',err:'频道动态暂时无法加载，最新内容请直接查看频道。'}};
- var GAMES=[{game:'sladkoe',date:Date.UTC(2026,11,24,9)/1000,text:'Сладкое шоу',alt:'Sweet Show'}];
+  en:{up:'Version 13.2.10. New look for the stage, shop, album and festival, real instruments.',go:'Open the game',more:'Read in the channel',nw:'new',all:'Follow the games on itch.io',err:'The channel feed did not load. The latest posts are in the channel itself.'},
+  zh:{up:'13.2.10 版本：舞台、商店、图鉴和糖果节换上新外观，音效改为真实乐器。',go:'打开游戏',more:'在频道中阅读',nw:'新',all:'在 itch.io 关注游戏',err:'频道动态暂时无法加载，最新内容请直接查看频道。'}};
+ var GAMES=[{"game":"sladkoe","ru":["Сладкое шоу 13.2.10","Новый вид сцены, лавки, альбома, пропуска и фестиваля. Живые звуки вместо электронных нот."],"en":["Sweet Show 13.2.10","A new look for the stage, shop, album, pass and festival. Real instruments instead of electronic notes."],"zh":["Sweet Show 13.2.10","舞台、商店、图鉴、通行证和糖果节换上新外观，电子音改为真实乐器。"],"date":1798102800},{"game":"sladkoe","ru":["Сладкое шоу: быстрый отклик","Леденец откликается сразу при нажатии. Две открытые вкладки не портят сохранение."],"en":["Sweet Show: instant taps","The lollipop responds the moment you press it. Two open tabs no longer damage your save."],"zh":["Sweet Show：即时响应","按下棒棒糖立即响应，同时打开两个标签页不再损坏存档。"],"date":1797152400},{"game":"sladkoe","ru":["Сладкое шоу: игра стала легче","Нажатия стали легче для устройства, награды приходят без задержки."],"en":["Sweet Show runs lighter","Tapping is lighter on your device, and rewards arrive without delay."],"zh":["Sweet Show：运行更轻快","点击对设备的负担更小，奖励即时到账。"],"date":1796461200},{"game":"sladkoe","ru":["Сладкое шоу: фестиваль и обмен","Появились еженедельный фестиваль, дружба по согласию и обмен дубликатами."],"en":["Sweet Show: festival and trading","Added the weekly festival, friend requests and duplicate trading."],"zh":["Sweet Show：糖果节与交换","新增每周糖果节、好友申请和重复糖果交换。"],"date":1795597200},{"game":"sladkoe","ru":["Сладкое шоу: рейтинги и друзья","Живые рейтинги, друзья по коду и игра без регистрации."],"en":["Sweet Show: rankings and friends","Live rankings, friends by code and play without an account."],"zh":["Sweet Show：排行榜与好友","实时排行榜、好友码和免注册游玩。"],"date":1794560400}];
+ function ru(){return X()===TX.ru}
  function X(){return TX[window.DVL]||TX.ru}
  function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
  function ok(u){return /^https:\/\/t\.me\/[A-Za-z0-9_]{4,32}\/\d+$/.test(u||'')}
  function day(d,short){var l=window.DVL||'ru',loc={ru:'ru-RU',en:'en-GB',zh:'zh-CN'}[l]||'ru-RU';try{return d.toLocaleDateString(loc,short?{day:'numeric',month:'short'}:{day:'numeric',month:'long',year:'numeric'})}catch(e){return d.toISOString().slice(0,10)}}
- function feed(){return posts.concat(GAMES).sort(function(a,b){return b.date-a.date})}
+ function feed(){return (ru()?posts.filter(function(p){return!GAMES.some(function(g){return g.tg&&p.link==='https://t.me/dvizh_verdysh/'+g.tg})}):[]).concat(GAMES).sort(function(a,b){return b.date-a.date})}
  function seen(){try{return +localStorage.getItem('dv-news-seen')||0}catch(e){return 0}}
  function fresh(){var s=seen();return feed().filter(function(o){return o.date>s})}
- function split(o){if(o.game)return[X()===TX.ru?o.text:o.alt,X().up];var p=String(o.text).trim().split('\n');return[p[0],p.slice(1).join('\n').trim()]}
+ function split(o){if(o.ru)return o[window.DVL]||o.ru;var p=String(o.text).trim().split('\n');return[p[0],p.slice(1).join('\n').trim()]}
  /* ссылки в тексте поста — только https, создаются узлами, не разметкой */
  function rich(p,s){s.split(/(https:\/\/[^\s<>"']+)/).forEach(function(x,i){if(i%2){var t=/[.,;:!?)]+$/.exec(x),u=t?x.slice(0,-t[0].length):x,a=el('a',null,u.replace(/^https:\/\//,''));a.href=u;a.rel='noopener';a.target='_blank';p.appendChild(a);if(t)p.appendChild(D.createTextNode(t[0]))}else if(x)p.appendChild(D.createTextNode(x))})}
  function toGame(id){window.DVNW&&window.DVNW.close();var V=window.V3,n=0;if(!V)return;V.open();var iv=setInterval(function(){var P=D.getElementById('gp'),g=D.querySelector('#v3 .hb[data-ref="'+id+'"]');if(++n>30||!g||P&&P.classList.contains('on')){clearInterval(iv);return}g.click()},250)}
  function act(o,c){var a;if(o.game){a=el('button',c);a.type='button';a.addEventListener('click',function(e){e.stopPropagation();toGame(o.game)});return a}
   if(!ok(o.link))return el('div',c);a=el('a',c);a.href=o.link;a.rel='noopener';a.target='_blank';a.setAttribute('data-goatcounter-click','news-open');return a}
- function peek(){var pl=D.getElementById('pkline'),c=D.getElementById('nwcnt'),f=fresh();if(c){c.hidden=!f.length;c.textContent=f.length}if(pl&&feed().length){pl.removeAttribute('data-i');var s=split(feed()[0]);pl.textContent=s[0]+(feed()[0].game?' · '+day(new Date(feed()[0].date*1000),1):'')}}
+ function peek(){var pl=D.getElementById('pkline'),c=D.getElementById('nwcnt'),f=fresh();if(c){c.hidden=!f.length;c.textContent=f.length}if(pl&&feed().length){pl.removeAttribute('data-i');var s=split(feed()[0]);pl.textContent=s[0]+(feed()[0].ru?' · '+day(new Date(feed()[0].date*1000),1):'')}}
  function draw(){peek();var L=feed(),x=X(),s=seen();nb.textContent='';if(!L.length)return;
   var o=L[0],d=new Date(o.date*1000),w=split(o),top=el('article','nt'),m=el('div','meta'),t=el('time',null,day(d));t.dateTime=d.toISOString();m.appendChild(t);if(o.date>s||Date.now()-d<7*864e5)m.appendChild(el('span','tag',x.nw));top.appendChild(m);
   top.appendChild(el('h3',null,w[0]));if(w[1]){var b=w[1].length>420?w[1].slice(0,420).replace(/\s+\S*$/,'')+'…':w[1],p=el('p');rich(p,b);top.appendChild(p)}
   if(o.game||ok(o.link)){var g=act(o,'go');g.textContent=(o.game?x.go:x.more)+' →';top.appendChild(g)}nb.appendChild(top);
-  if(L.length>1){var ol=el('ol','nl');L.slice(1,6).forEach(function(q){var li=el('li'),r=act(q),dd=new Date(q.date*1000),tt=el('time',null,day(dd,1)),z=split(q);tt.dateTime=dd.toISOString();r.appendChild(tt);r.appendChild(el('b',null,q.game?z[0]+' · '+z[1].toLowerCase():z[0]));li.appendChild(r);ol.appendChild(li)});nb.appendChild(ol)}
-  if(got<0&&!/^(localhost|127\.)/.test(location.hostname))nb.appendChild(el('p','ner',x.err));
-  var f=el('a','nall',x.all+' →');f.href='https://t.me/dvizh_verdysh';f.rel='noopener';f.target='_blank';f.setAttribute('data-goatcounter-click','news-channel');nb.appendChild(f)}
+  if(L.length>1){var ol=el('ol','nl');L.slice(1,6).forEach(function(q){var li=el('li'),r=act(q),dd=new Date(q.date*1000),tt=el('time',null,day(dd,1)),z=split(q);tt.dateTime=dd.toISOString();r.appendChild(tt);r.appendChild(el('b',null,z[0]));li.appendChild(r);ol.appendChild(li)});nb.appendChild(ol)}
+  if(ru()&&got<0&&!/^(localhost|127\.)/.test(location.hostname))nb.appendChild(el('p','ner',x.err));
+  var f=el('a','nall',x.all+' →');f.href=ru()?'https://t.me/dvizh_verdysh':'https://d-verdysh.itch.io/';f.rel='noopener';f.target='_blank';f.setAttribute('data-goatcounter-click',ru()?'news-channel':'news-itch');nb.appendChild(f)}
  function load(){if(!window.fetch||Date.now()-t0<6e4)return;t0=Date.now();
   fetch('https://dv-form.dverdysh.workers.dev/news',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){if(!Array.isArray(a))throw 0;got=1;
    posts=a.filter(function(x){return x&&typeof x.text==='string'&&x.text.trim()&&typeof x.date==='number'&&!/#(тест|test|скрыть|hide|убрать)/i.test(x.text)&&!/^\s*(тест|test)[\s.!]*$/i.test(x.text)&&!/^\s*Что где искать/i.test(x.text)}).map(function(x){return{date:x.date,text:x.text,link:x.url||x.link}});draw()}).catch(function(){got=-1;draw()})}
@@ -2165,16 +2169,29 @@ html.intro .sqhint{opacity:0}
  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,tm=0,was=false;try{was=sessionStorage.getItem('dvnw')==='1'}catch(e){}
  function st(v){W.setAttribute('data-st',v);P.hidden=v!=='open';pill.setAttribute('aria-expanded',v==='open')}
  function once(){clearTimeout(tm);try{sessionStorage.setItem('dvnw','1')}catch(e){}}
- function open(){once();load();draw();st('open');try{window.DVSFX&&window.DVSFX('blip',0)}catch(e){}
+ /* из «Игр» окно открывается поверх каталога: на время переносим его в body */
+ var mesto=W.parentNode,posle=W.nextSibling;
+ function nad(v){if(v===W.classList.contains('nad'))return;W.classList.toggle('nad',v);v?D.body.appendChild(W):mesto.insertBefore(W,posle)}
+ function open(){nad(D.body.classList.contains('v3'));once();load();draw();st('open');try{window.DVSFX&&window.DVSFX('blip',0)}catch(e){}
   try{var r=P.getBoundingClientRect();if(!rm&&window.DVpole)window.DVpole.add(r.left,r.top+r.height/2,7,1.2)}catch(e){}
   try{var L=feed();if(L.length)localStorage.setItem('dv-news-seen',L[0].date)}catch(e){}
   D.getElementById('nx').focus({preventScroll:true})}
- function close(){peek();st('pill');try{pill.focus({preventScroll:true})}catch(e){}}
+ function close(){peek();st('pill');nad(false);try{pill.focus({preventScroll:true})}catch(e){}}
  pill.addEventListener('click',open);D.getElementById('pkopen').addEventListener('click',open);
  D.getElementById('pkx').addEventListener('click',function(){once();st('pill')});D.getElementById('nx').addEventListener('click',close);
  D.addEventListener('keydown',function(e){if(e.key==='Escape'&&W.getAttribute('data-st')==='open')close()});
- D.addEventListener('click',function(e){if(W.getAttribute('data-st')==='open'&&!W.contains(e.target)&&!(e.target.closest&&e.target.closest('.nwo'))){peek();st('pill')}});
- [].forEach.call(D.querySelectorAll('.nwo'),function(a){a.addEventListener('click',function(e){e.preventDefault();open()})});
+ D.addEventListener('click',function(e){if(W.getAttribute('data-st')==='open'&&!W.contains(e.target)&&!(e.target.closest&&e.target.closest('.nwo,[data-nov]'))){peek();st('pill');nad(false)}});
+ D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.nwo,[data-nov]');if(!a)return;e.preventDefault();e.stopPropagation();open()},true);
+ /* порядок ссылок по языку: на русском первым Telegram, на английском и китайском новости сайта и itch.io, Telegram последним */
+ var RU=['github.com','t.me/','mailto:','itch.io'],DR=['itch.io','github.com','mailto:','t.me/'];
+ function ssylki(){var r=ru(),l=r?'r':'n';[].forEach.call(D.querySelectorAll('.wrap .icons,.vfl'),function(b){if(b.getAttribute('data-l')===l||r&&!b.hasAttribute('data-l'))return;b.setAttribute('data-l',l);
+   (r?b.classList.contains('vfl')?['github.com','itch.io','t.me/','mailto:']:RU:DR).map(function(q){return b.querySelector('a[href*="'+q+'"]')}).filter(Boolean).reverse().forEach(function(a){b.insertBefore(a,b.firstChild)})});
+  [].forEach.call(D.querySelectorAll('#v3 .more15 a,#gp .act .sec,#gp .fol a'),function(a){var n=a.hasAttribute('data-nov');
+   if(r&&n){a.removeAttribute('data-nov');a.href='https://t.me/dvizh_verdysh';a.target='_blank'}
+   else if(!r&&!n&&/\/\/t\.me\//.test(a.href)){a.setAttribute('data-nov','');a.href='#news';a.removeAttribute('target')}})}
+ D.addEventListener('dvlang',function(){setTimeout(ssylki,0)});ssylki();
+ D.addEventListener('DOMContentLoaded',function(){ssylki();['v3','gp'].forEach(function(i){var e=D.getElementById(i);if(e)new MutationObserver(ssylki).observe(e,{childList:true,subtree:true})})});
+ if(location.hash==='#news'){(function go(){if(/(^|\s)(dve|intro|splash)(\s|$)/.test(H.className)){setTimeout(go,300);return}open()})()}
  /* отсчёт — после входа на сайт; подсказка сама всплывает, только если есть непрочитанное */
  (function go(){if(/(^|\s)(dve|intro|splash)(\s|$)/.test(H.className)){tm=setTimeout(go,300);return}
   if(W.getAttribute('data-st')!=='off')return;
@@ -2196,7 +2213,7 @@ html.intro .sqhint{opacity:0}
 })();
 </script>
 <script>
-(function(){var T={"en": {"up": "↑ previous", "row": "row", "contact": "Contact", "home": "home", "fm_h": "Write to me", "fm_name": "Name", "fm_mail": "Email (I reply here first)", "fm_via": "Where would you prefer the reply?", "fm_v_email": "Email is fine", "fm_v_other": "Other", "fm_handle": "Your username or number there", "fm_msg": "Message", "fm_send": "Send", "fm_ok": "Sent. I'll reply soon.", "fm_err": "Couldn't send. Please write to me in Telegram.", "fm_wait": "Sending…", "fm_bad": "Please fill in the highlighted fields.", "fm_handle_o": "Where and how to reach you", "s_cta": "Write to me", "s_l": "printing layer", "s_miss": "one part is missing", "s_re": "reassembling", "rb_h": "1 game out · 2 in development", "rb_h1": "Think it. Make it.", "rb_p": "I make games, create stories and animation, and build websites and apps.", "hg_now": "Playable now", "hg_meta": "Clicker · browser · free", "hg_play": "▶ Play", "hp_play": "See the games →", "os_go": "Enter →", "rb_cube": "Games are assembled · rebuilding the rest", "rb_tag": "Games are open", "rb_rest": "the rest is rebuilding", "rb_soon": "soon", "rb_go": "Open →", "rb_tapw": "Tap", "n_h": "What's new", "n_more": "Read in the channel", "n_sub": "ДВИЖ channel →", "n_btn": "What's new", "n_empty": "I post news in the ДВИЖ Telegram channel. The first posts will show up here as soon as they are out.", "n_new": "new", "n_open": "Open", "n_peek": "I post news in the ДВИЖ channel", "sec_g": "Games", "sec_t": "Tools", "sec_c": "Community", "sec_p": "Projects"}, "zh": {"up": "↑ 上一个", "row": "行", "contact": "联系", "home": "首页", "fm_h": "给我留言", "fm_name": "姓名", "fm_mail": "邮箱（我会先通过邮箱回复）", "fm_via": "你希望在哪里收到回复？", "fm_v_email": "邮箱即可", "fm_v_other": "其他", "fm_handle": "你在该平台的用户名或号码", "fm_msg": "留言", "fm_send": "发送", "fm_ok": "已发送，我会尽快回复。", "fm_err": "发送失败，请通过 Telegram 联系我。", "fm_wait": "正在发送…", "fm_bad": "请填写标红的字段。", "fm_handle_o": "在哪里、如何联系你", "s_cta": "联系我", "s_l": "正在打印第", "s_miss": "还缺最后一块", "s_re": "重新组装", "rb_h": "已发布 1 款 · 开发中 2 款", "rb_h1": "想到，做到", "rb_p": "做游戏，创作故事与动画，也制作网站和应用。", "hg_now": "现在可玩", "hg_meta": "点击游戏 · 浏览器 · 免费", "hg_play": "▶ 开玩", "hp_play": "查看游戏 →", "os_go": "进入 →", "rb_cube": "游戏已组装 · 正在重建其余部分", "rb_tag": "游戏已开放", "rb_rest": "其余正在重建", "rb_soon": "即将", "rb_go": "打开 →", "rb_tapw": "点击", "n_h": "最新动态", "n_more": "在频道中阅读", "n_sub": "ДВИЖ 频道 →", "n_btn": "最新动态", "n_empty": "新闻发布在 Telegram 频道 ДВИЖ。第一条发布后会显示在这里。", "n_new": "新", "n_open": "打开", "n_peek": "新闻发布在 ДВИЖ 频道", "sec_g": "游戏", "sec_t": "工具", "sec_c": "社区", "sec_p": "项目"}},L=['ru','en','zh'],ru={};
+(function(){var T={"en": {"up": "↑ previous", "row": "row", "contact": "Contact", "home": "home", "fm_h": "Write to me", "fm_name": "Name", "fm_mail": "Email (I reply here first)", "fm_via": "Where would you prefer the reply?", "fm_v_email": "Email is fine", "fm_v_other": "Other", "fm_handle": "Your username or number there", "fm_msg": "Message", "fm_send": "Send", "fm_ok": "Sent. I'll reply soon.", "fm_err": "Couldn't send. Please email me: verdyshd@gmail.com", "fm_wait": "Sending…", "fm_bad": "Please fill in the highlighted fields.", "fm_handle_o": "Where and how to reach you", "s_cta": "Write to me", "s_l": "printing layer", "s_miss": "one part is missing", "s_re": "reassembling", "rb_h": "1 game out · 2 in development", "rb_h1": "Think it. Make it.", "rb_p": "I make games, create stories and animation, and build websites and apps.", "hg_now": "Playable now", "hg_meta": "Clicker · browser · free", "hg_play": "▶ Play", "hp_play": "See the games →", "os_go": "Enter →", "rb_cube": "Games are assembled · rebuilding the rest", "rb_tag": "Games are open", "rb_rest": "the rest is rebuilding", "rb_soon": "soon", "rb_go": "Open →", "rb_tapw": "Tap", "n_h": "What's new", "n_more": "Read in the channel", "n_sub": "itch.io →", "n_btn": "What's new", "n_empty": "Game news will show up here.", "n_new": "new", "n_open": "Open", "n_peek": "Game news", "sec_g": "Games", "sec_t": "Tools", "sec_c": "Community", "sec_p": "Projects"}, "zh": {"up": "↑ 上一个", "row": "行", "contact": "联系", "home": "首页", "fm_h": "给我留言", "fm_name": "姓名", "fm_mail": "邮箱（我会先通过邮箱回复）", "fm_via": "你希望在哪里收到回复？", "fm_v_email": "邮箱即可", "fm_v_other": "其他", "fm_handle": "你在该平台的用户名或号码", "fm_msg": "留言", "fm_send": "发送", "fm_ok": "已发送，我会尽快回复。", "fm_err": "发送失败，请发邮件联系我：verdyshd@gmail.com", "fm_wait": "正在发送…", "fm_bad": "请填写标红的字段。", "fm_handle_o": "在哪里、如何联系你", "s_cta": "联系我", "s_l": "正在打印第", "s_miss": "还缺最后一块", "s_re": "重新组装", "rb_h": "已发布 1 款 · 开发中 2 款", "rb_h1": "想到，做到", "rb_p": "做游戏，创作故事与动画，也制作网站和应用。", "hg_now": "现在可玩", "hg_meta": "点击游戏 · 浏览器 · 免费", "hg_play": "▶ 开玩", "hp_play": "查看游戏 →", "os_go": "进入 →", "rb_cube": "游戏已组装 · 正在重建其余部分", "rb_tag": "游戏已开放", "rb_rest": "其余正在重建", "rb_soon": "即将", "rb_go": "打开 →", "rb_tapw": "点击", "n_h": "最新动态", "n_more": "在频道中阅读", "n_sub": "itch.io →", "n_btn": "最新动态", "n_empty": "游戏动态会显示在这里。", "n_new": "新", "n_open": "打开", "n_peek": "游戏动态", "sec_g": "游戏", "sec_t": "工具", "sec_c": "社区", "sec_p": "项目"}},L=['ru','en','zh'],ru={};
 function pick(){if(window.DVLP)return window.DVLP;try{var s=localStorage.getItem('dv-lang');if(L.indexOf(s)>=0)return s}catch(e){}
  var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'];
  for(var i=0;i<n.length;i++){var c=String(n[i]).toLowerCase();if(c.indexOf('zh')===0)return 'zh';if(/^(ru|uk|be|kk)/.test(c))return 'ru';if(c.indexOf('en')===0)return 'en';}
@@ -3172,7 +3189,7 @@ var D=document,W=window,TX=[
 ['Каталог · 1 вышла · 2 в разработке · ещё 15 собираются','Catalogue · 1 released · 2 in development · 15 more in the works','目录 · 已发布 1 款 · 开发中 2 款 · 另有 15 款筹备中'],
 ['Вышли','Released','已发布'],['В разработке','In development','开发中'],['в разработке','in development','开发中'],['вышла','released','已发布'],
 ['Новинка · можно играть','New · play now','新作 · 现在可玩'],['Можно играть','Play now','现在可玩'],['можно играть','play now','现在可玩'],
-['▶ Играть на itch.io','▶ Play on itch.io','▶ 在 itch.io 上玩'],['Следить в Telegram','Follow on Telegram','在 Telegram 关注'],['Ещё 15 игр собираются. Названия появятся на анонсе.','15 more games are in the works. Titles will be revealed at announcement.','另有 15 款游戏筹备中，名称将在公布时揭晓。'],
+['▶ Играть на itch.io','▶ Play on itch.io','▶ 在 itch.io 上玩'],['Следить в Telegram','Follow the news','查看最新动态'],['Ещё 15 игр собираются. Названия появятся на анонсе.','15 more games are in the works. Titles will be revealed at announcement.','另有 15 款游戏筹备中，名称将在公布时揭晓。'],
 ['Сладкое шоу','Sweet Show','Sweet Show'],['Хоррор на выживание','Survival horror','生存恐怖'],['Пародийная RPG','Parody RPG','恶搞 RPG'],
 ['Кликер · браузер · бесплатно','Clicker · browser · free','点击游戏 · 浏览器 · 免费'],['Хоррор · 3D','Horror · 3D','恐怖 · 3D'],['RPG · пародия','RPG · parody','RPG · 恶搞'],
 ['Кликер','Clicker','点击游戏'],['браузер','browser','浏览器'],['бесплатно','free','免费'],['Хоррор','Horror','恐怖'],['пародия','parody','恶搞'],
@@ -3231,8 +3248,8 @@ var D=document,W=window,TX=[
 ['Аккаунт','Account','账号'],['не обязателен, нужен для переноса прогресса','optional, needed to move your progress','可选，用于同步进度'],
 ['Идея и решения','Ideas and decisions','创意与决策'],['ИИ','AI','AI'],['помогал с кодом, сделал фоны','helped with the code, made the backgrounds','协助编写代码，生成背景'],
 ['Музыка и звуки','Music and sounds','音乐与音效'],
-['Нашёл ошибку или есть идея? Пиши в ДВИЖ: там новости игры и обновления.','Found a bug or have an idea? Write to ДВИЖ: game news and updates are there.','发现问题或有想法？请到 ДВИЖ 频道留言，游戏新闻和更新也在那里。'],
-['Новости игры в Telegram','Game news on Telegram','Telegram 游戏新闻'],
+['Нашёл ошибку или есть идея? Пиши в ДВИЖ: там новости игры и обновления.','Found a bug or have an idea? Write to me. Game updates are in the news on this site.','发现问题或有想法？欢迎写信给我，游戏更新见本站动态。'],
+['Новости игры в Telegram','Game news','游戏新闻'],
 ['Вышедшие игры есть и на','Released games are also on','已发布的游戏也在'],['Написать мне','Write to me','联系我'],['Почта','Email','邮箱'],['© 2026 D. VERDYSH · Все права защищены','© 2026 D. VERDYSH · All rights reserved','© 2026 D. VERDYSH · 保留所有权利'],
 ['Инди-разработчик','Indie developer','独立开发者'],
 ['Открыть каталог игр →','Open games →','打开游戏 →'],['Игры открыты','Games are open','游戏已开放'],['Telegram: написать в ДВИЖ','Telegram: write to ДВИЖ','Telegram：联系 ДВИЖ'],['Скрыть','Hide','隐藏'],['Закрыть','Close','关闭'],
@@ -3565,5 +3582,5 @@ if(C&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matche
    setTimeout(function(){C.classList.add('dvwave');C.classList.remove('dvhold');setTimeout(function(){C.classList.remove('dvwave')},1500)},650)},900)};
  go();}
 
-})()}catch(e){console.error('trio sintez',e)}}(function(){var r=document.querySelector('.wrap .dvlayers li.on'),c=document.querySelector('.wrap .sclink');if(!r||!c)return;r.addEventListener('pointerenter',function(){c.classList.add('hv')});r.addEventListener('pointerleave',function(){c.classList.remove('hv')})})();</script><noscript id="dvtext"><h2>Sweet Show</h2><p>A cozy clicker about a candy studio. Free in the browser, on phone and PC. Version 13.2.10. <a href="https://d-verdysh.itch.io/sugarfall-sweet-show">Play on itch.io</a></p><h2>In development</h2><p>A survival horror (3D) and a parody RPG. Titles and dates are not announced.</p><p><a href="https://t.me/dvizh_verdysh?direct">Write on Telegram</a> · <a href="llms.txt">The whole site as plain text</a></p></noscript></body>
+})()}catch(e){console.error('trio sintez',e)}}(function(){var r=document.querySelector('.wrap .dvlayers li.on'),c=document.querySelector('.wrap .sclink');if(!r||!c)return;r.addEventListener('pointerenter',function(){c.classList.add('hv')});r.addEventListener('pointerleave',function(){c.classList.remove('hv')})})();</script><noscript id="dvtext"><h2>Sweet Show</h2><p>A cozy clicker about a candy studio. Free in the browser, on phone and PC. Version 13.2.10. <a href="https://d-verdysh.itch.io/sugarfall-sweet-show">Play on itch.io</a></p><h2>In development</h2><p>A survival horror (3D) and a parody RPG. Titles and dates are not announced.</p><p><a href="feed-en.xml">News</a> · <a href="llms.txt">The whole site as plain text</a></p></noscript></body>
 </html>
