@@ -22,6 +22,7 @@ Games catalogue: https://dverdysh.github.io/igry.html
 - News feeds (RSS): https://dverdysh.github.io/feed-en.xml , feed-ru.xml , feed-zh.xml
 - GitHub: https://github.com/dverdysh
 - itch.io: https://d-verdysh.itch.io/
+- YouTube: https://www.youtube.com/@dverdysh
 
 ## Terms
 - Playing, recording and streaming the games is free. Copying the game, code or art, or presenting them as your own, is not allowed.
