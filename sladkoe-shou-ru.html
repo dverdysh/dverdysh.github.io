@@ -1370,7 +1370,8 @@ html[data-alt=z]:not([data-v=b]){
 & body #v3 .shs .gc[data-id="horror"]{background:#101115!important}& body #v3 .shs .gc[data-id="horror"]::before{background:linear-gradient(90deg,rgba(16,17,21,.92),rgba(16,17,21,.6) 42%,rgba(16,17,21,0) 74%)!important}& body #v3 .shs .gc[data-id="horror"] h3{color:#fff!important}& body #v3 .shs .gc[data-id="horror"] p{color:#c3c5cc!important}& body #v3 .shs .gc[data-id="horror"] img.cv{opacity:0!important}
 /* тёмный верх с матрицей главной; карточка новинки лежит на границе */
 & body #v3 .vin{isolation:isolate}
-& body #v3 .vtop::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:-140px;bottom:-210px;pointer-events:none;background:radial-gradient(60% 90% at 78% 40%,rgba(14,15,18,0),#0e0f12 100%),radial-gradient(circle,#8f242a 0 1.6px,transparent 2px) 0 0/10px 10px,#0e0f12}
+& body #v3 .vtop::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:-140px;bottom:-210px;pointer-events:none;background:#0e0f12}
+& body #verh{position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:-140px;height:calc(100% + 350px);pointer-events:none}
 & body :is(#v3 .vhd,#gp .gph){background:#0e0f12!important;--ink:#ecedf1;color:#ecedf1!important;box-shadow:inset 0 -1px 0 rgba(220,226,240,.14)!important}
 & body :is(#v3 .vhd,#gp .gph) :is(.mk,[class*=wm-],svg.mk){fill:#ecedf1!important;--ink:#ecedf1}& body :is(#v3 .vhd,#gp .gph) .role{color:#c3c5cc!important}
 & body #v3 .vnav a{color:#ecedf1!important}& body #v3 .vnav a:hover{background:#22242b!important}
@@ -1378,7 +1379,7 @@ html[data-alt=z]:not([data-v=b]){
 & body :is(#v3,#gp) .vtools .lng button{color:#c3c5cc!important}& body :is(#v3,#gp) .vtools .lng button[aria-pressed=true]{background:#ecedf1!important;color:#0e0f12!important}
 & body :is(#v3,#gp) .vsnd[aria-pressed=false]::before{background:linear-gradient(#ecedf1,#ecedf1) 0 50%/100% 1px no-repeat!important}
 & body #v3 #v3h{color:#fff!important}& body #v3 .vtop .ttl{color:#c3c5cc!important}
-@media(max-width:899px){& body #v3 .vtop::before{bottom:-150px}}
+@media(max-width:899px){& body #v3 .vtop::before{bottom:-150px}& body #verh{height:calc(100% + 290px)}}
 @media(min-width:641px) and (max-width:899px){& body #v3 .hb::before{height:60%!important}& body #v3 .hb .cv{height:41%!important}}
 
 }
@@ -2870,7 +2871,7 @@ function step(){var m=0,i,x,y,q,n;for(y=0;y<ny;y++)for(x=0;x<nx;x++){i=y*nx+x;if
   n=(x?h[i-1]:q)+(x<nx-1?h[i+1]:q)+(y?h[i-nx]:q)+(y<ny-1?h[i+nx]:q);v[i]=(v[i]+(n*.25-q)*.62)*.978}
  for(i=0;i<h.length;i++){q=h[i]=Math.max(-1.6,Math.min(1.6,(h[i]+v[i])*.996));if(q<0)q=-q;if(q>m)m=q}energy=m}
 /* на главной волны рисует стекло (steklo.js), здесь только счёт */
-function draw(w0){if(W.DVstk&&!w0&&!D.body.classList.contains('v3h'))return;for(var i=0;i<h.length;i++){buf[i*2]=h[i];buf[i*2+1]=k[i]}
+function draw(w0){if(W.DVverh)W.DVverh();if(W.DVstk&&!w0&&!D.body.classList.contains('v3h'))return;for(var i=0;i<h.length;i++){buf[i*2]=h[i];buf[i*2+1]=k[i]}
  g.viewport(0,0,c.width,c.height);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);
  g.texImage2D(g.TEXTURE_2D,0,g.RG32F,nx,ny,0,g.RG,g.FLOAT,buf);g.uniform1i(U.uT,0);g.uniform2f(U.uS,w,ht);g.uniform1f(U.uC,C);g.uniform1f(U.uD,dpr);
  g.uniform2f(U.uO,R?R.x:0,R?R.y:0);g.uniform1f(U.uR,R?R.r:-9999);g.uniform1f(U.uK,R?R.k:0);g.uniform1f(U.uL,D.body.classList.contains('v3h')&&W.DVsvet?1:0);g.drawArrays(g.TRIANGLES,0,3)}
@@ -3485,6 +3486,28 @@ var mz='',GP=D.getElementById('gp');function muz(){var n=!B.classList.contains('
 [B,GP].forEach(function(e){new MutationObserver(function(){setTimeout(muz,30)}).observe(e,{attributes:true,attributeFilter:['class']})});muz();
 
 })()}catch(e){console.error('trio svet',e)}}
+/* trio:verh */
+if(document.documentElement.dataset.alt==='z'){try{(function(){
+/* 26.12 тёмный верх «Игр»: точки и волны от курсора, как на главной. Счёт волн общий (pole.js), здесь только рисунок.
+   Полотно лежит внутри .vtop и едет вместе со страницей. Покой = готовая картинка, рисуются лишь ячейки с волной. */
+var D=document,W=window,B=D.body,V=D.getElementById('v3'),top=V&&V.querySelector('.vtop');if(!top)return;
+var c=D.createElement('canvas'),g=c.getContext('2d'),b=D.createElement('canvas'),q=b.getContext('2d'),C=14,w=0,h=0,d=1,nx=0,ny=0,tih=null,pal=[],was=0;c.id='verh';c.setAttribute('aria-hidden','true');top.appendChild(c);
+/* серый -> красный -> светлый, приглушённо */
+for(var i=0;i<=32;i++){var e=i/32*1.1,s=Math.min(1,Math.max(0,(e-.03)/.3)),l=Math.min(1,Math.max(0,(e-.8)/.4));pal.push('rgba('+[143+86*s+20*l,96-24*s+90*l,108-31*s+85*l].map(Math.round).join()+','+(.34+.4*Math.min(1,e/.8)).toFixed(3)+')')}
+function size(){var r=c.getBoundingClientRect();if(!r.width||!r.height)return 0;d=Math.min(W.devicePixelRatio||1,1.5);w=r.width;h=r.height;nx=Math.ceil(w/C);ny=Math.ceil(h/C);c.width=b.width=Math.round(w*d);c.height=b.height=Math.round(h*d);
+ tih=new Float32Array(nx*ny).fill(1);[].forEach.call(top.querySelectorAll('h1,.ttl'),function(t){var m=D.createRange();m.selectNodeContents(t);var z=m.getBoundingClientRect();for(var y=Math.max(0,Math.floor((z.top-r.top-8)/C));y<Math.min(ny,(z.bottom-r.top+8)/C);y++)for(var x=Math.max(0,Math.floor((z.left-r.left-8)/C));x<Math.min(nx,(z.right-r.left+8)/C);x++)tih[y*nx+x]=.22});
+ q.setTransform(d,0,0,d,0,0);q.clearRect(0,0,w,h);for(var y=0;y<ny;y++)for(var x=0;x<nx;x++){var u=((x+.5)*C/w-.78)/.42,a=(.16+.6*Math.exp(-u*u))*tih[y*nx+x];q.fillStyle='rgba(190,46,54,'+a.toFixed(3)+')';q.fillRect(x*C+C/2-1.4,y*C+C/2-1.4,2.8,2.8)}return 1}
+function draw(){if(!B.classList.contains('v3h')||V.classList.contains('away'))return;if(!w&&!size())return;
+ var p=W.DVpole&&W.DVpole.wave(),r=c.getBoundingClientRect(),n=0;if(r.bottom<0)return;
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.drawImage(b,0,0);if(!p)return;g.setTransform(d,0,0,d,0,0);
+ for(var y=0;y<ny;y++){var Y=(r.top+(y+.5)*C)/p.C|0;if(r.top+(y+.5)*C<0||Y>=p.ny)continue;for(var x=0;x<nx;x++){var X=(r.left+(x+.5)*C)/p.C|0;if(X<0||X>=p.nx)continue;var e=Math.abs(p.h[Y*p.nx+X])*1.3*tih[y*nx+x];if(e<.02)continue;if(e>1.1)e=1.1;
+  var t=Math.min(1,e/.8),z=C*(.1+.34*t*t*(3-2*t));g.fillStyle=pal[Math.round(e/1.1*32)];g.fillRect((x+.5)*C-z,(y+.5)*C-z,z*2,z*2)}}}
+W.DVverh=draw;function re(){w=0;draw()}
+new MutationObserver(function(){var o=B.classList.contains('v3h');if(o!==was){was=o;if(o)re()}}).observe(B,{attributes:true,attributeFilter:['class']});
+new MutationObserver(draw).observe(V,{attributes:true,attributeFilter:['class']});
+if(W.ResizeObserver)new ResizeObserver(function(){if(w)re()}).observe(c);D.addEventListener('dvlang',function(){setTimeout(re,60)});if(D.fonts&&D.fonts.ready)D.fonts.ready.then(re);
+
+})()}catch(e){console.error('trio verh',e)}}
 /* trio:poisk */
 if(document.documentElement.dataset.alt==='z'){try{(function(){
 /* 25.12 для поиска и ИИ: робот не нажимает «Войти», поэтому текст открытой по ссылке игры кладём в страницу сразу,
