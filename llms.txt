@@ -1,6 +1,6 @@
 # D. VERDYSH
 
-> Personal site of Dmitry Verdysh, an indie developer from Moldova. Indie games, design and code. Languages: Russian, English, Chinese.
+> Personal site of Dmitry Verdysh, an indie developer. Indie games, design and code. Languages: Russian, English, Chinese.
 
 Games catalogue: https://dverdysh.github.io/igry.html
 
