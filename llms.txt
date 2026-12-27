@@ -23,6 +23,7 @@ Games catalogue: https://dverdysh.github.io/igry.html
 - GitHub: https://github.com/dverdysh
 - itch.io: https://d-verdysh.itch.io/
 - YouTube: https://www.youtube.com/@dverdysh
+- Bluesky: https://bsky.app/profile/dverdysh.bsky.social
 
 ## Terms
 - Playing, recording and streaming the games is free. Copying the game, code or art, or presenting them as your own, is not allowed.
