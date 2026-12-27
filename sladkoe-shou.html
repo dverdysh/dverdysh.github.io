@@ -1034,6 +1034,10 @@ html[data-alt=z]:not([data-v=b]){
 .nw :is(.go,.nall,.nl a,.nl button,.nx):focus-visible{outline:2px solid #ecedf1;outline-offset:-2px}
 /* 26.12 окно открыто из «Игр»: лежит в body поверх каталога, пилюля не нужна */
 & body>.nw.nad{--ln:rgba(220,226,240,.14);opacity:1!important;z-index:70}.nw.nad .news{pointer-events:auto}.nw.nad .nw-pill,.nw.nad .nw-peek{display:none!important}
+/* 27.12 у каждого языка свои ссылки (решение Дмитрия). RU: без Bluesky (он на английском). EN: без Telegram (канал на русском).
+   中文: GitHub и почта; itch.io, YouTube, Bluesky, Telegram из Китая не открываются (dostup.py: 0 из 8) */
+& :is(.icons,.vfl,#_#_) a[href*="bsky.app"]:lang(ru),& :is(.icons,.vfl,#_#_) a[href*="t.me/"]:is(:lang(en),:lang(zh)),
+& :is(.icons,.vfl,#_#_) a:is([href*="itch.io"],[href*="youtube.com"],[href*="bsky.app"]):lang(zh),& :is(#v3,#gp,#_#_) .act a.sec[href*="itch.io"]:lang(zh){display:none!important}
 
 }
 /* trio:igry */
@@ -2161,6 +2165,7 @@ html.intro .sqhint{opacity:0}
   if(o.game||ok(o.link)){var g=act(o,'go');g.textContent=(o.game?x.go:x.more)+' →';top.appendChild(g)}nb.appendChild(top);
   if(L.length>1){var ol=el('ol','nl');L.slice(1,6).forEach(function(q){var li=el('li'),r=act(q),dd=new Date(q.date*1000),tt=el('time',null,day(dd,1)),z=split(q);tt.dateTime=dd.toISOString();r.appendChild(tt);r.appendChild(el('b',null,z[0]));li.appendChild(r);ol.appendChild(li)});nb.appendChild(ol)}
   if(ru()&&got<0&&!/^(localhost|127\.)/.test(location.hostname))nb.appendChild(el('p','ner',x.err));
+  if(window.DVL==='zh')return; /* itch.io из Китая не открывается, вести некуда */
   var f=el('a','nall',x.all+' →');f.href=ru()?'https://t.me/dvizh_verdysh':'https://d-verdysh.itch.io/';f.rel='noopener';f.target='_blank';f.setAttribute('data-goatcounter-click',ru()?'news-channel':'news-itch');nb.appendChild(f)}
  function load(){if(!window.fetch||Date.now()-t0<6e4)return;t0=Date.now();
   fetch('https://dv-form.dverdysh.workers.dev/news',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){if(!Array.isArray(a))throw 0;got=1;
@@ -2184,7 +2189,7 @@ html.intro .sqhint{opacity:0}
  D.addEventListener('keydown',function(e){if(e.key==='Escape'&&W.getAttribute('data-st')==='open')close()});
  D.addEventListener('click',function(e){if(W.getAttribute('data-st')==='open'&&!W.contains(e.target)&&!(e.target.closest&&e.target.closest('.nwo,[data-nov]'))){peek();st('pill');nad(false)}});
  D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.nwo,[data-nov]');if(!a)return;e.preventDefault();e.stopPropagation();open()},true);
- /* порядок ссылок по языку: на русском первым Telegram, на английском и китайском новости сайта и itch.io, Telegram последним */
+ /* порядок ссылок по языку; лишние для языка прячет trio/novosti.css */
  var RU=['github.com','t.me/','youtube.com','bsky.app','mailto:','itch.io'],DR=['itch.io','youtube.com','bsky.app','github.com','mailto:','t.me/'];
  function ssylki(){var r=ru(),l=r?'r':'n';[].forEach.call(D.querySelectorAll('.wrap .icons,.vfl'),function(b){if(b.getAttribute('data-l')===l||r&&!b.hasAttribute('data-l'))return;b.setAttribute('data-l',l);
    (r?b.classList.contains('vfl')?['github.com','itch.io','youtube.com','bsky.app','t.me/','mailto:']:RU:DR).map(function(q){return b.querySelector('a[href*="'+q+'"]')}).filter(Boolean).reverse().forEach(function(a){b.insertBefore(a,b.firstChild)})});
