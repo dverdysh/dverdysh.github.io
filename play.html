@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Play Sweet Show — D. VERDYSH</title>
+<meta name="description" content="Sweet Show, a free browser clicker.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0b0c0f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https://itch.io; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230e0f12%27/%3E%3Cpath d=%27M16 6 25 11v10l-9 5-9-5V11z%27 fill=%27none%27 stroke=%27%23e5484d%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M7 11l9 5 9-5M16 16v10%27 fill=%27none%27 stroke=%27%23e5484d%27 stroke-width=%272%27/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"DV Mono";font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-700.woff2) format("woff2")}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#1b0710;overflow:hidden;overscroll-behavior:none}
+body{display:grid;grid-template:auto 1fr auto/100%;height:100dvh;color:#eceef3;font:700 13px/1.2 "DV Mono",ui-monospace,Consolas,monospace}
+.bar{display:flex;align-items:center;gap:8px;min-width:0;background:#0b0c0f;border-bottom:1px solid rgba(220,226,240,.14);padding:4px max(8px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left))}
+.bar a,.bar button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;color:#eceef3;background:none;border:1px solid rgba(220,226,240,.2);border-radius:2px;font:inherit;text-decoration:none;white-space:nowrap;cursor:pointer}
+.bar h1{flex:1;min-width:0;margin:0 6px;font:inherit;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .don{background:#d4373d;border-color:#d4373d;color:#fff}
+.bar a:hover,.bar button:hover{border-color:#eceef3}
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.okno{position:relative;min-height:0}
+iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#1b0710}
+.zap{margin:0;padding:0 12px env(safe-area-inset-bottom);background:#0b0c0f;border-top:1px solid rgba(220,226,240,.14);color:#a9adb8;text-align:center;font-size:12px}
+.zap a{display:inline-flex;align-items:center;min-height:32px;padding:0 6px;color:#eceef3;text-underline-offset:3px}
+.zap.dolgo{background:#d4373d;color:#fff}.zap.dolgo a{color:#fff}
+@media(max-width:560px){.bar h1{font-size:0}.bar .txt{display:none}}
+/* телефон боком: одна строка, высота нужна игре */
+@media(max-height:500px) and (min-width:561px){body{grid-template:auto 1fr/100%}.bar{padding-top:0;padding-bottom:0}.bar a,.bar button{min-height:36px}.zap{position:fixed;top:0;right:0;left:0;width:max-content;max-width:40%;margin:0 auto;height:36px;border:0;padding:0 8px;overflow:hidden;white-space:nowrap}.zap a{min-height:36px}.bar h1{visibility:hidden}}
+</style>
+</head>
+<body>
+<header class="bar"><a href="sweet-show.html" aria-label="Back to the game page">←<span class="txt">&nbsp;Back</span></a><h1>Sweet Show</h1><button id="fs" type="button" hidden aria-label="Full screen">⛶<span class="txt">&nbsp;Full screen</span></button><a class="don" href="https://d-verdysh.itch.io/sugarfall-sweet-show/donate" target="_blank" rel="noopener">Support</a></header>
+<main class="okno"><iframe id="ig" title="Sweet Show" src="https://itch.io/embed-upload/20875018?color=1b0710" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe></main>
+<p class="zap" id="zap">Not loading? <a href="igra/">Play here</a></p>
+<script>
+(function(){var f=document.getElementById('ig'),z=document.getElementById('zap'),b=document.getElementById('fs');
+/* itch.io открывается не у всех (Россия, 27.12): если окно не загрузилось за 12 с, выделяем строку с запасной игрой */
+var t=setTimeout(function(){z.classList.add('dolgo')},12000);f.addEventListener('load',function(){clearTimeout(t);z.classList.remove('dolgo')});
+if(f.requestFullscreen&&document.fullscreenEnabled){b.hidden=false;b.addEventListener('click',function(){f.requestFullscreen().catch(function(){});f.focus()})}})()
+</script>
+</body>
+</html>
