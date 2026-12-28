@@ -33,10 +33,10 @@ iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;b
 <body>
 <header class="bar"><a href="sweet-show.html" aria-label="Back to the game page">←<span class="txt">&nbsp;Back</span></a><h1>Sweet Show</h1><button id="fs" type="button" hidden aria-label="Full screen">⛶<span class="txt">&nbsp;Full screen</span></button><a class="don" href="https://d-verdysh.itch.io/sugarfall-sweet-show/donate" target="_blank" rel="noopener">Support</a></header>
 <main class="okno"><iframe id="ig" title="Sweet Show" src="https://itch.io/embed-upload/20875018?color=1b0710" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe></main>
-<p class="zap" id="zap">Not loading? <a href="igra/">Play here</a></p>
+<p class="zap" id="zap">Not loading? <a href="igra/">A demo is coming here soon</a></p>
 <script>
 (function(){var f=document.getElementById('ig'),z=document.getElementById('zap'),b=document.getElementById('fs');
-/* itch.io открывается не у всех (Россия, 27.12): если окно не загрузилось за 12 с, выделяем строку с запасной игрой */
+/* itch.io открывается не у всех (Россия, 27.12): если окно не загрузилось за 12 с, выделяем строку с ссылкой */
 var t=setTimeout(function(){z.classList.add('dolgo')},12000);f.addEventListener('load',function(){clearTimeout(t);z.classList.remove('dolgo')});
 if(f.requestFullscreen&&document.fullscreenEnabled){b.hidden=false;b.addEventListener('click',function(){f.requestFullscreen().catch(function(){});f.focus()})}})()
 </script>
